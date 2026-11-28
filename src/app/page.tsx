@@ -1,69 +1,155 @@
-import Image from "next/image";
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import { HeroCanvas } from "@/components/landing/HeroCanvas";
 
-export default function Home() {
+const WEEK = [
+  { d: "Lun", b: "Avena con banano y canela", l: "Arroz con pollo y espinaca", c: "Crema de ahuyama" },
+  { d: "Mar", b: "Huevos pericos con arepa", l: "Lentejas con plátano", c: "Ensalada tibia de atún" },
+  { d: "Mié", b: "Yogur con granola y mango", l: "Pasta integral al pesto", c: "Tortilla de espinaca" },
+  { d: "Jue", b: "Batido de avena y fresa", l: "Tilapia al limón con papa", c: "Wrap de pollo y aguacate" },
+  { d: "Vie", b: "Tostada de aguacate y huevo", l: "Bowl de garbanzo y quinoa", c: "Sopa de verduras" },
+  { d: "Sáb", b: "Pancakes de avena", l: "Hamburguesa casera de lenteja", c: "Pizza en pan árabe" },
+  { d: "Dom", b: "Calentado ligero", l: "Sancocho de pollo", c: "Omelette de champiñones" },
+];
+
+export default async function Landing() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  const loggedIn = !!data.user;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="bg-cream">
+      {/* HERO */}
+      <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-[#203b27] text-cream">
+        <HeroCanvas />
+        <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
+          <span className="flex items-center gap-2 font-display text-2xl font-semibold">
+            <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-tomato text-base">S</span>
+            Sazón
+          </span>
+          <nav className="flex items-center gap-2 text-sm font-semibold">
+            {loggedIn ? (
+              <Link href="/chat" className="rounded-full bg-cream px-5 py-2.5 text-ink hover:bg-white">Abrir Sazón</Link>
+            ) : (
+              <>
+                <Link href="/login" className="rounded-full px-4 py-2.5 hover:bg-white/10">Iniciar sesión</Link>
+                <Link href="/register" className="rounded-full bg-cream px-5 py-2.5 text-ink hover:bg-white">Crear cuenta</Link>
+              </>
+            )}
+          </nav>
+        </header>
+
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 pb-40 sm:px-8 md:pb-16">
+          <div className="max-w-2xl">
+            <h1
+              className="font-display text-[clamp(3.5rem,11vw,9.5rem)] leading-[0.88] font-semibold tracking-[-0.035em]"
+              style={{ fontVariationSettings: '"SOFT" 100, "opsz" 144' }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              ¿Qué cocino hoy?
+            </h1>
+            <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-cream/85 sm:text-xl">
+              Sazón es un asistente de cocina con IA para quienes cocinan para uno. Te propone desayuno, almuerzo y cena saludables y
+              sabrosos, con lo que tienes en la nevera y el tiempo que tienes.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link
+                href={loggedIn ? "/planner" : "/register"}
+                className="rounded-full bg-tomato px-7 py-4 text-base font-bold text-white shadow-lg shadow-black/20 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-saffron"
+              >
+                {loggedIn ? "Ver mi semana" : "Planear mi semana gratis"}
+              </Link>
+              <Link
+                href={loggedIn ? "/chat" : "/login"}
+                className="rounded-full border border-cream/30 px-7 py-4 text-base font-bold transition hover:bg-white/10"
+              >
+                {loggedIn ? "Preguntarle a Sazón" : "Ya tengo cuenta"}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* LA SEMANA */}
+      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+        <div className="max-w-2xl">
+          <h2 className="font-display text-4xl leading-tight font-semibold sm:text-6xl">El lunes es fácil. El jueves ya no se te ocurre nada.</h2>
+          <p className="mt-6 text-lg leading-relaxed text-muted">
+            Con tus gustos, alergias y el tiempo que tienes, Sazón arma 21 comidas que no se repiten y te deja una lista de compras corta.
+            ¿No te provoca algo? Cambias solo esa comida.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[2rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-7">
+          {WEEK.map((w) => (
+            <div key={w.d} className="bg-paper p-5">
+              <p className="font-display text-2xl font-semibold">{w.d}</p>
+              <dl className="mt-4 space-y-3 text-sm">
+                <div><dt className="text-xs font-bold text-[#a26b00]">Desayuno</dt><dd>{w.b}</dd></div>
+                <div><dt className="text-xs font-bold text-basil">Almuerzo</dt><dd>{w.l}</dd></div>
+                <div><dt className="text-xs font-bold text-tomato">Cena</dt><dd>{w.c}</dd></div>
+              </dl>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* EL CHAT */}
+      <section className="bg-paper">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 className="font-display text-4xl leading-tight font-semibold sm:text-6xl">Pregúntale como a un amigo que cocina bien.</h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              Qué hacer con lo que sobró, cómo reemplazar el huevo, una cena en 15 minutos. Sazón recuerda la conversación y responde con
+              recetas claras: ingredientes, pasos y un consejo saludable.
+            </p>
+          </div>
+          <div className="space-y-4 rounded-[2rem] bg-cream p-5 sm:p-8" aria-label="Ejemplo de conversación">
+            <p className="ml-auto max-w-[85%] rounded-3xl rounded-br-md bg-basil px-4 py-3 text-paper">
+              Llegué tarde y solo tengo 2 huevos, espinaca y media cebolla. ¿Qué ceno?
+            </p>
+            <div className="max-w-[92%] rounded-3xl rounded-tl-md border border-line bg-paper px-5 py-4 text-sm leading-relaxed shadow-soft">
+              <p className="font-display text-lg font-semibold">Tortilla de espinaca y cebolla</p>
+              <p className="text-muted">10 min · 1 porción</p>
+              <ol className="mt-3 list-decimal space-y-1 pl-5">
+                <li>Sofríe la cebolla en una cucharadita de aceite hasta que esté transparente.</li>
+                <li>Agrega un puñado de espinaca y deja que se marchite.</li>
+                <li>Bate los huevos con sal, viértelos encima y cocina tapado a fuego bajo 4 minutos.</li>
+              </ol>
+              <p className="mt-3 rounded-xl bg-basil-100 px-3 py-2 text-basil-700">Tip: acompáñala con tomate en rodajas para sumar fibra.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* LÍMITES */}
+      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <h2 className="font-display text-3xl leading-tight font-semibold sm:text-5xl">Sabe de cocina. Y sabe hasta dónde llega.</h2>
+          <ul className="grid gap-6 text-lg sm:grid-cols-3">
+            <li>
+              <p className="font-bold">No diagnostica</p>
+              <p className="mt-2 text-base text-muted">Si mencionas una condición médica, te orienta en general y te recomienda hablar con un profesional.</p>
+            </li>
+            <li>
+              <p className="font-bold">Respeta tus alergias</p>
+              <p className="mt-2 text-base text-muted">Las tiene en cuenta en cada receta y en cada plan, y te avisa de la contaminación cruzada.</p>
+            </li>
+            <li>
+              <p className="font-bold">Dice cuando no sabe</p>
+              <p className="mt-2 text-base text-muted">Las calorías y los valores nutricionales los da como estimaciones, nunca como cifras exactas.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <footer className="bg-[#203b27] text-cream">
+        <div className="mx-auto flex max-w-7xl flex-col items-start gap-8 px-5 py-20 sm:px-8 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-xl font-display text-4xl leading-tight font-semibold sm:text-5xl">Esta semana, come distinto.</p>
+          <Link href={loggedIn ? "/planner" : "/register"} className="rounded-full bg-tomato px-7 py-4 font-bold text-white hover:brightness-110">
+            {loggedIn ? "Ver mi semana" : "Crear mi cuenta"}
+          </Link>
+        </div>
+        <p className="mx-auto max-w-7xl px-5 pb-8 text-sm text-cream/60 sm:px-8">Ingeniería Web · Proyecto integrador AI Expert Chat · 2026</p>
+      </footer>
+    </main>
   );
 }
