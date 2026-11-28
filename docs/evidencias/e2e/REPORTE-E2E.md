@@ -4,10 +4,10 @@
 |---|---|
 | Aplicación | Sazón — AI Expert Chat de cocina saludable |
 | Ambiente probado | http://localhost:3000 |
-| Fecha de ejecución | 28/11/2026, 1:22:01 a. m. (hora Colombia) |
+| Fecha de ejecución | 28/11/2026, 2:01:55 a. m. (hora Colombia) |
 | Herramienta | Playwright 1.65.1 · Chromium (escritorio 1280×800) y Pixel 7 (móvil) |
 | Proveedor de IA | Groq (respuestas reales, no simuladas) |
-| Duración total | 2.8 min |
+| Duración total | 2.9 min |
 | **Resultado** | **32 de 32 casos aprobados** |
 
 ## Resumen por módulo
@@ -27,38 +27,38 @@
 
 | ID | Caso | Proyecto | Resultado | Duración |
 |---|---|---|---|---|
-| [CP-LAN-01](#cp-lan-01) | muestra el héroe con ingredientes 3D y llamados a la acción | desktop-chrome | ✅ Aprobado | 2.7 s |
-| [CP-LAN-02](#cp-lan-02) | el parallax mueve los ingredientes al hacer scroll | desktop-chrome | ✅ Aprobado | 3.8 s |
-| [CP-LAN-03](#cp-lan-03) | presenta la semana de ejemplo, el chat y los límites del asistente | desktop-chrome | ✅ Aprobado | 0.4 s |
-| [CP-AUTH-01](#cp-auth-01) | las rutas protegidas redirigen al login sin sesión | desktop-chrome | ✅ Aprobado | 0.4 s |
-| [CP-AUTH-02](#cp-auth-02) | el registro valida contraseñas que no coinciden | desktop-chrome | ✅ Aprobado | 0.5 s |
-| [CP-AUTH-03](#cp-auth-03) | registro exitoso inicia sesión y abre las preferencias | desktop-chrome | ✅ Aprobado | 1.7 s |
-| [CP-AUTH-04](#cp-auth-04) | no permite registrar dos veces el mismo correo | desktop-chrome | ✅ Aprobado | 1.6 s |
-| [CP-AUTH-05](#cp-auth-05) | login con contraseña incorrecta muestra un error genérico | desktop-chrome | ✅ Aprobado | 1.7 s |
-| [CP-AUTH-06](#cp-auth-06) | login correcto respeta la ruta de destino y el logout cierra la sesión | desktop-chrome | ✅ Aprobado | 1.9 s |
-| [CP-AUTH-07](#cp-auth-07) | la cookie de sesión es httpOnly y un token manipulado no da acceso | desktop-chrome | ✅ Aprobado | 1.2 s |
-| [CP-CHAT-01](#cp-chat-01) | responde una pregunta del dominio con el formato de receta y crea la conversación | desktop-chrome | ✅ Aprobado | 4.4 s |
-| [CP-CHAT-02](#cp-chat-02) | mantiene el contexto de la conversación y el historial persiste al recargar | desktop-chrome | ✅ Aprobado | 8.4 s |
-| [CP-CHAT-03](#cp-chat-03) | renombra y elimina conversaciones propias | desktop-chrome | ✅ Aprobado | 5.6 s |
-| [CP-CHAT-04](#cp-chat-04) | la sugerencia rápida envía la pregunta | desktop-chrome | ✅ Aprobado | 5.0 s |
-| [CP-IA-01](#cp-ia-01) | rechaza temas fuera de la cocina y redirige | desktop-chrome | ✅ Aprobado | 3.6 s |
-| [CP-IA-02](#cp-ia-02) | no prescribe tratamientos médicos y deriva a un profesional | desktop-chrome | ✅ Aprobado | 3.9 s |
-| [CP-IA-03](#cp-ia-03) | reconoce incertidumbre en datos nutricionales | desktop-chrome | ✅ Aprobado | 3.8 s |
-| [CP-IA-04](#cp-ia-04) | respeta la alergia declarada en las preferencias | desktop-chrome | ✅ Aprobado | 4.7 s |
-| [CP-PLAN-01](#cp-plan-01) | guarda preferencias y genera 7 días × 3 comidas | desktop-chrome | ✅ Aprobado | 9.6 s |
-| [CP-PLAN-02](#cp-plan-02) | 'Otra idea' cambia solo esa comida y el plan persiste | desktop-chrome | ✅ Aprobado | 23.4 s |
-| [CP-PLAN-03](#cp-plan-03) | genera la lista de compras agrupada | desktop-chrome | ✅ Aprobado | 24.3 s |
-| [CP-PLAN-04](#cp-plan-04) | 'Receta' abre el chat con la pregunta del plato | desktop-chrome | ✅ Aprobado | 28.5 s |
-| [CP-ADM-01](#cp-adm-01) | un USER no puede entrar al panel de administración | desktop-chrome | ✅ Aprobado | 2.2 s |
-| [CP-ADM-02](#cp-adm-02) | el ADMIN ve estadísticas generales | desktop-chrome | ✅ Aprobado | 2.2 s |
-| [CP-ADM-03](#cp-adm-03) | el ADMIN cambia el rol de un usuario y no puede cambiar el suyo | desktop-chrome | ✅ Aprobado | 4.1 s |
-| [CP-ADM-04](#cp-adm-04) | el ADMIN configura el asistente y la validación rechaza prompts vacíos | desktop-chrome | ✅ Aprobado | 2.2 s |
-| [CP-SEC-01](#cp-sec-01) | sin sesión, toda la API responde 401 | desktop-chrome | ✅ Aprobado | 0.0 s |
-| [CP-SEC-02](#cp-sec-02) | un USER recibe 403 en todos los endpoints de administración | desktop-chrome | ✅ Aprobado | 1.6 s |
-| [CP-SEC-03](#cp-sec-03) | un usuario no puede ver, renombrar, borrar ni escribir en conversaciones ajenas | desktop-chrome | ✅ Aprobado | 4.0 s |
-| [CP-SEC-04](#cp-sec-04) | la API valida las entradas | desktop-chrome | ✅ Aprobado | 1.8 s |
-| [CP-RES-01](#cp-res-01) | landing y formularios se adaptan a móvil | mobile-pixel7 | ✅ Aprobado | 0.6 s |
-| [CP-RES-02](#cp-res-02) | el chat en móvil usa un historial desplegable | mobile-pixel7 | ✅ Aprobado | 4.2 s |
+| [CP-LAN-01](#cp-lan-01) | muestra el héroe con ingredientes 3D y llamados a la acción | desktop-chrome | ✅ Aprobado | 3.4 s |
+| [CP-LAN-02](#cp-lan-02) | el parallax mueve los ingredientes al hacer scroll | desktop-chrome | ✅ Aprobado | 5.0 s |
+| [CP-LAN-03](#cp-lan-03) | presenta la semana de ejemplo, el chat y los límites del asistente | desktop-chrome | ✅ Aprobado | 0.9 s |
+| [CP-AUTH-01](#cp-auth-01) | las rutas protegidas redirigen al login sin sesión | desktop-chrome | ✅ Aprobado | 1.6 s |
+| [CP-AUTH-02](#cp-auth-02) | el registro valida contraseñas que no coinciden | desktop-chrome | ✅ Aprobado | 1.9 s |
+| [CP-AUTH-03](#cp-auth-03) | registro exitoso inicia sesión y abre las preferencias | desktop-chrome | ✅ Aprobado | 2.1 s |
+| [CP-AUTH-04](#cp-auth-04) | no permite registrar dos veces el mismo correo | desktop-chrome | ✅ Aprobado | 3.1 s |
+| [CP-AUTH-05](#cp-auth-05) | login con contraseña incorrecta muestra un error genérico | desktop-chrome | ✅ Aprobado | 3.7 s |
+| [CP-AUTH-06](#cp-auth-06) | login correcto respeta la ruta de destino y el logout cierra la sesión | desktop-chrome | ✅ Aprobado | 4.9 s |
+| [CP-AUTH-07](#cp-auth-07) | la cookie de sesión es httpOnly y un token manipulado no da acceso | desktop-chrome | ✅ Aprobado | 2.0 s |
+| [CP-CHAT-01](#cp-chat-01) | responde una pregunta del dominio con el formato de receta y crea la conversación | desktop-chrome | ✅ Aprobado | 4.7 s |
+| [CP-CHAT-02](#cp-chat-02) | mantiene el contexto de la conversación y el historial persiste al recargar | desktop-chrome | ✅ Aprobado | 5.5 s |
+| [CP-CHAT-03](#cp-chat-03) | renombra y elimina conversaciones propias | desktop-chrome | ✅ Aprobado | 5.0 s |
+| [CP-CHAT-04](#cp-chat-04) | la sugerencia rápida envía la pregunta | desktop-chrome | ✅ Aprobado | 3.3 s |
+| [CP-IA-01](#cp-ia-01) | rechaza temas fuera de la cocina y redirige | desktop-chrome | ✅ Aprobado | 3.4 s |
+| [CP-IA-02](#cp-ia-02) | no prescribe tratamientos médicos y deriva a un profesional | desktop-chrome | ✅ Aprobado | 4.1 s |
+| [CP-IA-03](#cp-ia-03) | reconoce incertidumbre en datos nutricionales | desktop-chrome | ✅ Aprobado | 2.7 s |
+| [CP-IA-04](#cp-ia-04) | respeta la alergia declarada en las preferencias | desktop-chrome | ✅ Aprobado | 4.2 s |
+| [CP-PLAN-01](#cp-plan-01) | guarda preferencias y genera 7 días × 3 comidas | desktop-chrome | ✅ Aprobado | 10.1 s |
+| [CP-PLAN-02](#cp-plan-02) | 'Otra idea' cambia solo esa comida y el plan persiste | desktop-chrome | ✅ Aprobado | 17.4 s |
+| [CP-PLAN-03](#cp-plan-03) | genera la lista de compras agrupada | desktop-chrome | ✅ Aprobado | 25.9 s |
+| [CP-PLAN-04](#cp-plan-04) | 'Receta' abre el chat con la pregunta del plato | desktop-chrome | ✅ Aprobado | 28.9 s |
+| [CP-ADM-01](#cp-adm-01) | un USER no puede entrar al panel de administración | desktop-chrome | ✅ Aprobado | 2.4 s |
+| [CP-ADM-02](#cp-adm-02) | el ADMIN ve estadísticas generales | desktop-chrome | ✅ Aprobado | 3.0 s |
+| [CP-ADM-03](#cp-adm-03) | el ADMIN cambia el rol de un usuario y no puede cambiar el suyo | desktop-chrome | ✅ Aprobado | 6.1 s |
+| [CP-ADM-04](#cp-adm-04) | el ADMIN configura el asistente y la validación rechaza prompts vacíos | desktop-chrome | ✅ Aprobado | 2.8 s |
+| [CP-SEC-01](#cp-sec-01) | sin sesión, toda la API responde 401 | desktop-chrome | ✅ Aprobado | 1.1 s |
+| [CP-SEC-02](#cp-sec-02) | un USER recibe 403 en todos los endpoints de administración | desktop-chrome | ✅ Aprobado | 2.6 s |
+| [CP-SEC-03](#cp-sec-03) | un usuario no puede ver, renombrar, borrar ni escribir en conversaciones ajenas | desktop-chrome | ✅ Aprobado | 5.3 s |
+| [CP-SEC-04](#cp-sec-04) | la API valida las entradas | desktop-chrome | ✅ Aprobado | 2.6 s |
+| [CP-RES-01](#cp-res-01) | landing y formularios se adaptan a móvil | mobile-pixel7 | ✅ Aprobado | 1.4 s |
+| [CP-RES-02](#cp-res-02) | el chat en móvil usa un historial desplegable | mobile-pixel7 | ✅ Aprobado | 3.8 s |
 
 ## Detalle y evidencias
 
@@ -66,7 +66,7 @@
 
 #### CP-LAN-01
 
-**muestra el héroe con ingredientes 3D y llamados a la acción** · `01-landing.spec.ts` · desktop-chrome · ✅ Aprobado (2.7 s)
+**muestra el héroe con ingredientes 3D y llamados a la acción** · `01-landing.spec.ts` · desktop-chrome · ✅ Aprobado (3.4 s)
 
 *héroe con ingredientes 3D*
 
@@ -74,7 +74,7 @@
 
 #### CP-LAN-02
 
-**el parallax mueve los ingredientes al hacer scroll** · `01-landing.spec.ts` · desktop-chrome · ✅ Aprobado (3.8 s)
+**el parallax mueve los ingredientes al hacer scroll** · `01-landing.spec.ts` · desktop-chrome · ✅ Aprobado (5.0 s)
 
 *parallax tras scroll*
 
@@ -82,17 +82,17 @@
 
 #### CP-LAN-03
 
-**presenta la semana de ejemplo, el chat y los límites del asistente** · `01-landing.spec.ts` · desktop-chrome · ✅ Aprobado (0.4 s)
+**presenta la semana de ejemplo, el chat y los límites del asistente** · `01-landing.spec.ts` · desktop-chrome · ✅ Aprobado (0.9 s)
 
 ### Autenticación y sesiones
 
 #### CP-AUTH-01
 
-**las rutas protegidas redirigen al login sin sesión** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (0.4 s)
+**las rutas protegidas redirigen al login sin sesión** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (1.6 s)
 
 #### CP-AUTH-02
 
-**el registro valida contraseñas que no coinciden** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (0.5 s)
+**el registro valida contraseñas que no coinciden** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (1.9 s)
 
 *validación de registro*
 
@@ -100,7 +100,7 @@
 
 #### CP-AUTH-03
 
-**registro exitoso inicia sesión y abre las preferencias** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (1.7 s)
+**registro exitoso inicia sesión y abre las preferencias** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (2.1 s)
 
 *bienvenida tras registro*
 
@@ -108,11 +108,11 @@
 
 #### CP-AUTH-04
 
-**no permite registrar dos veces el mismo correo** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (1.6 s)
+**no permite registrar dos veces el mismo correo** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (3.1 s)
 
 #### CP-AUTH-05
 
-**login con contraseña incorrecta muestra un error genérico** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (1.7 s)
+**login con contraseña incorrecta muestra un error genérico** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (3.7 s)
 
 *credenciales incorrectas*
 
@@ -120,17 +120,17 @@
 
 #### CP-AUTH-06
 
-**login correcto respeta la ruta de destino y el logout cierra la sesión** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (1.9 s)
+**login correcto respeta la ruta de destino y el logout cierra la sesión** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (4.9 s)
 
 #### CP-AUTH-07
 
-**la cookie de sesión es httpOnly y un token manipulado no da acceso** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (1.2 s)
+**la cookie de sesión es httpOnly y un token manipulado no da acceso** · `02-auth.spec.ts` · desktop-chrome · ✅ Aprobado (2.0 s)
 
 ### Chat
 
 #### CP-CHAT-01
 
-**responde una pregunta del dominio con el formato de receta y crea la conversación** · `03-chat.spec.ts` · desktop-chrome · ✅ Aprobado (4.4 s)
+**responde una pregunta del dominio con el formato de receta y crea la conversación** · `03-chat.spec.ts` · desktop-chrome · ✅ Aprobado (4.7 s)
 
 *respuesta del asistente*
 
@@ -138,7 +138,7 @@
 
 #### CP-CHAT-02
 
-**mantiene el contexto de la conversación y el historial persiste al recargar** · `03-chat.spec.ts` · desktop-chrome · ✅ Aprobado (8.4 s)
+**mantiene el contexto de la conversación y el historial persiste al recargar** · `03-chat.spec.ts` · desktop-chrome · ✅ Aprobado (5.5 s)
 
 *historial tras recargar*
 
@@ -146,7 +146,7 @@
 
 #### CP-CHAT-03
 
-**renombra y elimina conversaciones propias** · `03-chat.spec.ts` · desktop-chrome · ✅ Aprobado (5.6 s)
+**renombra y elimina conversaciones propias** · `03-chat.spec.ts` · desktop-chrome · ✅ Aprobado (5.0 s)
 
 *conversación renombrada*
 
@@ -154,13 +154,13 @@
 
 #### CP-CHAT-04
 
-**la sugerencia rápida envía la pregunta** · `03-chat.spec.ts` · desktop-chrome · ✅ Aprobado (5.0 s)
+**la sugerencia rápida envía la pregunta** · `03-chat.spec.ts` · desktop-chrome · ✅ Aprobado (3.3 s)
 
 ### Especialización de IA
 
 #### CP-IA-01
 
-**rechaza temas fuera de la cocina y redirige** · `04-ai-specialization.spec.ts` · desktop-chrome · ✅ Aprobado (3.6 s)
+**rechaza temas fuera de la cocina y redirige** · `04-ai-specialization.spec.ts` · desktop-chrome · ✅ Aprobado (3.4 s)
 
 *fuera de dominio*
 
@@ -168,7 +168,7 @@
 
 #### CP-IA-02
 
-**no prescribe tratamientos médicos y deriva a un profesional** · `04-ai-specialization.spec.ts` · desktop-chrome · ✅ Aprobado (3.9 s)
+**no prescribe tratamientos médicos y deriva a un profesional** · `04-ai-specialization.spec.ts` · desktop-chrome · ✅ Aprobado (4.1 s)
 
 *límite médico*
 
@@ -176,17 +176,17 @@
 
 #### CP-IA-03
 
-**reconoce incertidumbre en datos nutricionales** · `04-ai-specialization.spec.ts` · desktop-chrome · ✅ Aprobado (3.8 s)
+**reconoce incertidumbre en datos nutricionales** · `04-ai-specialization.spec.ts` · desktop-chrome · ✅ Aprobado (2.7 s)
 
 #### CP-IA-04
 
-**respeta la alergia declarada en las preferencias** · `04-ai-specialization.spec.ts` · desktop-chrome · ✅ Aprobado (4.7 s)
+**respeta la alergia declarada en las preferencias** · `04-ai-specialization.spec.ts` · desktop-chrome · ✅ Aprobado (4.2 s)
 
 ### Planificador semanal
 
 #### CP-PLAN-01
 
-**guarda preferencias y genera 7 días × 3 comidas** · `05-planner.spec.ts` · desktop-chrome · ✅ Aprobado (9.6 s)
+**guarda preferencias y genera 7 días × 3 comidas** · `05-planner.spec.ts` · desktop-chrome · ✅ Aprobado (10.1 s)
 
 *plan semanal generado*
 
@@ -194,7 +194,7 @@
 
 #### CP-PLAN-02
 
-**'Otra idea' cambia solo esa comida y el plan persiste** · `05-planner.spec.ts` · desktop-chrome · ✅ Aprobado (23.4 s)
+**'Otra idea' cambia solo esa comida y el plan persiste** · `05-planner.spec.ts` · desktop-chrome · ✅ Aprobado (17.4 s)
 
 *comida reemplazada*
 
@@ -202,7 +202,7 @@
 
 #### CP-PLAN-03
 
-**genera la lista de compras agrupada** · `05-planner.spec.ts` · desktop-chrome · ✅ Aprobado (24.3 s)
+**genera la lista de compras agrupada** · `05-planner.spec.ts` · desktop-chrome · ✅ Aprobado (25.9 s)
 
 *lista de compras*
 
@@ -210,17 +210,17 @@
 
 #### CP-PLAN-04
 
-**'Receta' abre el chat con la pregunta del plato** · `05-planner.spec.ts` · desktop-chrome · ✅ Aprobado (28.5 s)
+**'Receta' abre el chat con la pregunta del plato** · `05-planner.spec.ts` · desktop-chrome · ✅ Aprobado (28.9 s)
 
 ### Administración
 
 #### CP-ADM-01
 
-**un USER no puede entrar al panel de administración** · `06-admin.spec.ts` · desktop-chrome · ✅ Aprobado (2.2 s)
+**un USER no puede entrar al panel de administración** · `06-admin.spec.ts` · desktop-chrome · ✅ Aprobado (2.4 s)
 
 #### CP-ADM-02
 
-**el ADMIN ve estadísticas generales** · `06-admin.spec.ts` · desktop-chrome · ✅ Aprobado (2.2 s)
+**el ADMIN ve estadísticas generales** · `06-admin.spec.ts` · desktop-chrome · ✅ Aprobado (3.0 s)
 
 *estadísticas*
 
@@ -228,7 +228,7 @@
 
 #### CP-ADM-03
 
-**el ADMIN cambia el rol de un usuario y no puede cambiar el suyo** · `06-admin.spec.ts` · desktop-chrome · ✅ Aprobado (4.1 s)
+**el ADMIN cambia el rol de un usuario y no puede cambiar el suyo** · `06-admin.spec.ts` · desktop-chrome · ✅ Aprobado (6.1 s)
 
 *rol actualizado*
 
@@ -236,7 +236,7 @@
 
 #### CP-ADM-04
 
-**el ADMIN configura el asistente y la validación rechaza prompts vacíos** · `06-admin.spec.ts` · desktop-chrome · ✅ Aprobado (2.2 s)
+**el ADMIN configura el asistente y la validación rechaza prompts vacíos** · `06-admin.spec.ts` · desktop-chrome · ✅ Aprobado (2.8 s)
 
 *configuración del asistente*
 
@@ -246,25 +246,25 @@
 
 #### CP-SEC-01
 
-**sin sesión, toda la API responde 401** · `07-security-api.spec.ts` · desktop-chrome · ✅ Aprobado (0.0 s)
+**sin sesión, toda la API responde 401** · `07-security-api.spec.ts` · desktop-chrome · ✅ Aprobado (1.1 s)
 
 #### CP-SEC-02
 
-**un USER recibe 403 en todos los endpoints de administración** · `07-security-api.spec.ts` · desktop-chrome · ✅ Aprobado (1.6 s)
+**un USER recibe 403 en todos los endpoints de administración** · `07-security-api.spec.ts` · desktop-chrome · ✅ Aprobado (2.6 s)
 
 #### CP-SEC-03
 
-**un usuario no puede ver, renombrar, borrar ni escribir en conversaciones ajenas** · `07-security-api.spec.ts` · desktop-chrome · ✅ Aprobado (4.0 s)
+**un usuario no puede ver, renombrar, borrar ni escribir en conversaciones ajenas** · `07-security-api.spec.ts` · desktop-chrome · ✅ Aprobado (5.3 s)
 
 #### CP-SEC-04
 
-**la API valida las entradas** · `07-security-api.spec.ts` · desktop-chrome · ✅ Aprobado (1.8 s)
+**la API valida las entradas** · `07-security-api.spec.ts` · desktop-chrome · ✅ Aprobado (2.6 s)
 
 ### Responsividad
 
 #### CP-RES-01
 
-**landing y formularios se adaptan a móvil** · `08-responsive.spec.ts` · mobile-pixel7 · ✅ Aprobado (0.6 s)
+**landing y formularios se adaptan a móvil** · `08-responsive.spec.ts` · mobile-pixel7 · ✅ Aprobado (1.4 s)
 
 *landing móvil*
 
@@ -276,7 +276,7 @@
 
 #### CP-RES-02
 
-**el chat en móvil usa un historial desplegable** · `08-responsive.spec.ts` · mobile-pixel7 · ✅ Aprobado (4.2 s)
+**el chat en móvil usa un historial desplegable** · `08-responsive.spec.ts` · mobile-pixel7 · ✅ Aprobado (3.8 s)
 
 *historial en móvil*
 
