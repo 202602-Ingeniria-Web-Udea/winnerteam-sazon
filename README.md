@@ -8,13 +8,11 @@ Proyecto integrador de **Ingeniería Web** (Taller 2 + Proyecto de IA) · Docent
 - **Pruebas del asistente (13 preguntas con respuestas reales):** [docs/PRUEBAS.md](docs/PRUEBAS.md)
 - **Reporte de pruebas E2E con evidencias (32 casos):** [docs/evidencias/e2e/REPORTE-E2E.md](docs/evidencias/e2e/REPORTE-E2E.md)
 
-## Integrantes
+## Integrantes — equipo winnerteam
 
-| Nombre | Rol |
-|---|---|
-| _Integrante 1_ | |
-| _Integrante 2_ | |
-| _Integrante 3_ | |
+- Maria Paula Mosquera Alvarez
+- Mateo Reyes Uribe
+- Juan Esteban Mosquera
 
 ## Funcionalidades
 
