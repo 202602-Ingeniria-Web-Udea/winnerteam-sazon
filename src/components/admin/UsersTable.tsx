@@ -1,0 +1,104 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+interface AdminUser {
+  id: string;
+  email: string;
+  full_name: string | null;
+  role: "ADMIN" | "USER";
+  created_at: string;
+  conversations: number;
+  plans: number;
+}
+
+export function UsersTable({ currentUserId }: { currentUserId: string }) {
+  const [users, setUsers] = useState<AdminUser[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    fetch("/api/admin/users")
+      .then(async (r) => (r.ok ? setUsers((await r.json()).users) : setError((await r.json()).error)))
+      .catch(() => setError("No se pudieron cargar los usuarios."));
+  }, []);
+
+  const changeRole = async (u: AdminUser, role: AdminUser["role"]) => {
+    setBusy(u.id);
+    setError(null);
+    setNotice(null);
+    const res = await fetch(`/api/admin/users/${u.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ role }),
+    });
+    const data = await res.json().catch(() => ({}));
+    setBusy(null);
+    if (!res.ok) return setError(data.error ?? "No se pudo cambiar el rol.");
+    setUsers((list) => list?.map((x) => (x.id === u.id ? { ...x, role } : x)) ?? null);
+    setNotice(`${u.full_name ?? u.email} ahora es ${role}.`);
+  };
+
+  if (!users && !error) return <div className="h-64 animate-pulse rounded-3xl bg-paper" role="status" aria-label="Cargando" />;
+  const filtered = (users ?? []).filter((u) => `${u.email} ${u.full_name ?? ""}`.toLowerCase().includes(query.toLowerCase()));
+
+  return (
+    <section className="rounded-3xl border border-line bg-paper p-5 shadow-soft">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <h2 className="mr-auto font-display text-xl font-semibold">Usuarios ({users?.length ?? 0})</h2>
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Buscar por nombre o correo"
+          aria-label="Buscar usuarios"
+          className="w-full rounded-full border border-line bg-cream px-4 py-2 text-sm outline-none focus:border-basil sm:w-64"
+        />
+      </div>
+      {error && <p role="alert" className="mb-3 rounded-xl bg-tomato-100 px-4 py-2 text-sm text-tomato">{error}</p>}
+      {notice && <p role="status" className="mb-3 rounded-xl bg-basil-100 px-4 py-2 text-sm text-basil-700">{notice}</p>}
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left text-sm">
+          <thead className="border-b border-line text-xs tracking-wider text-muted uppercase">
+            <tr>
+              <th className="py-2 pr-3">Usuario</th>
+              <th className="py-2 pr-3">Registro</th>
+              <th className="py-2 pr-3 text-right">Conversaciones</th>
+              <th className="py-2 pr-3 text-right">Planes</th>
+              <th className="py-2">Rol</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((u) => (
+              <tr key={u.id} className="border-b border-line/60 last:border-0">
+                <td className="py-3 pr-3">
+                  <span className="block font-semibold">{u.full_name ?? "—"}{u.id === currentUserId && <span className="ml-2 text-xs text-muted">(tú)</span>}</span>
+                  <span className="text-xs text-muted">{u.email}</span>
+                </td>
+                <td className="py-3 pr-3 text-muted">{new Date(u.created_at).toLocaleDateString("es-CO")}</td>
+                <td className="py-3 pr-3 text-right tabular-nums">{u.conversations}</td>
+                <td className="py-3 pr-3 text-right tabular-nums">{u.plans}</td>
+                <td className="py-3">
+                  <select
+                    value={u.role}
+                    disabled={busy === u.id || u.id === currentUserId}
+                    onChange={(e) => changeRole(u, e.target.value as AdminUser["role"])}
+                    aria-label={`Rol de ${u.email}`}
+                    title={u.id === currentUserId ? "No puedes cambiar tu propio rol" : undefined}
+                    className={`rounded-full border px-3 py-1.5 text-xs font-bold outline-none disabled:opacity-60 ${
+                      u.role === "ADMIN" ? "border-saffron bg-saffron/20" : "border-line bg-cream"
+                    }`}
+                  >
+                    <option value="USER">USER</option>
+                    <option value="ADMIN">ADMIN</option>
+                  </select>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
