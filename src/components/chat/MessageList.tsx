@@ -15,10 +15,10 @@ export function MessageList({ messages, waiting }: { messages: UIMessage[]; wait
 
   return (
     <div className="flex-1 overflow-y-auto px-3 py-6 sm:px-6" aria-live="polite">
-      <div className="mx-auto flex max-w-3xl flex-col gap-5">
+      <div className="mx-auto flex max-w-3xl flex-col gap-7">
         {messages.map((m) =>
           m.role === "user" ? (
-            <div key={m.id} className="ml-auto max-w-[85%] rounded-3xl rounded-br-md bg-basil px-4 py-3 whitespace-pre-wrap text-paper">
+            <div key={m.id} className="ml-auto max-w-[85%] rounded-3xl rounded-br-md bg-basil px-4 py-2.5 whitespace-pre-wrap text-paper sm:max-w-[70%]">
               {m.content}
             </div>
           ) : (
@@ -26,7 +26,7 @@ export function MessageList({ messages, waiting }: { messages: UIMessage[]; wait
               <span aria-hidden className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tomato font-display text-sm text-paper">
                 S
               </span>
-              <div className="min-w-0 flex-1 rounded-3xl rounded-tl-md border border-line bg-paper px-4 py-3 shadow-soft">
+              <div className="min-w-0 max-w-[68ch] flex-1 pt-1">
                 {m.content ? (
                   <div className="prose-chat">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>

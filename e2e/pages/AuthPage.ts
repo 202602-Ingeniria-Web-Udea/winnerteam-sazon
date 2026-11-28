@@ -36,6 +36,8 @@ export class AuthPage {
   }
 
   async logout() {
+    // Si hay un panel modal abierto (p. ej. preferencias de bienvenida), se cierra primero.
+    if (await this.page.locator("dialog[open]").count()) await this.page.keyboard.press("Escape");
     await this.page.getByTitle("Cerrar sesión").click();
     await expect(this.page).toHaveURL(/\/$/);
   }

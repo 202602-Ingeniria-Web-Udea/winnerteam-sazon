@@ -4,7 +4,7 @@ Asistente de inteligencia artificial especializado en **gastronomía saludable y
 
 Proyecto integrador de **Ingeniería Web** (Taller 2 + Proyecto de IA) · Docente: Juan Pablo Arango.
 
-- **Aplicación desplegada:** _URL_DE_VERCEL_
+- **Aplicación desplegada:** https://winnerteam-sazon.vercel.app
 - **Pruebas del asistente (13 preguntas con respuestas reales):** [docs/PRUEBAS.md](docs/PRUEBAS.md)
 - **Reporte de pruebas E2E con evidencias (32 casos):** [docs/evidencias/e2e/REPORTE-E2E.md](docs/evidencias/e2e/REPORTE-E2E.md)
 

@@ -27,7 +27,7 @@ export function Composer({ disabled, onSend }: { disabled: boolean; onSend: (tex
           value={text}
           rows={1}
           maxLength={MAX}
-          placeholder="Pregúntale a Sazón: ¿qué cocino con lo que tengo?"
+          placeholder="¿Qué cocino con lo que tengo?"
           aria-label="Escribe tu pregunta"
           onChange={(e) => {
             setText(e.target.value);

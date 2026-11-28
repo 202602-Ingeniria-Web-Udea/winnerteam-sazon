@@ -18,8 +18,8 @@ export function AdminApp({ currentUserId }: { currentUserId: string }) {
   return (
     <div className="h-full overflow-y-auto">
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-        <p className="text-sm font-semibold tracking-wider text-tomato uppercase">Administración</p>
-        <h1 className="font-display text-4xl font-semibold sm:text-5xl">Cocina central</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Cocina central</h1>
+        <p className="mt-1 text-sm text-muted">Administración de Sazón: actividad, usuarios y configuración del asistente.</p>
         <div role="tablist" className="mt-6 mb-6 flex gap-1 overflow-x-auto border-b border-line">
           {TABS.map(({ id, label, icon: Icon }) => (
             <button
@@ -27,11 +27,11 @@ export function AdminApp({ currentUserId }: { currentUserId: string }) {
               role="tab"
               aria-selected={tab === id}
               onClick={() => setTab(id)}
-              className={`-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition ${
+              className={`-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 sm:px-4 text-sm font-semibold transition ${
                 tab === id ? "border-basil text-basil" : "border-transparent text-muted hover:text-ink"
               }`}
             >
-              <Icon size={16} /> {label}
+              <Icon size={16} aria-hidden className="max-sm:hidden" /> {label}
             </button>
           ))}
         </div>

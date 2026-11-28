@@ -37,8 +37,8 @@ export function EmptyState({ onPick }: { onPick: (t: string) => void }) {
   return (
     <div className="flex flex-1 items-center justify-center overflow-y-auto px-4 py-10">
       <div className="w-full max-w-2xl text-center">
-        <p className="font-display text-4xl font-semibold sm:text-5xl">
-          {GREETING[s]}, <span className="italic text-tomato">{QUESTION[s]}</span>
+        <p className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          {GREETING[s]}, {QUESTION[s]}
         </p>
         <p className="mx-auto mt-4 max-w-md text-muted">
           Cuéntame qué tienes en la nevera, cuánto tiempo tienes o qué se te antoja. Yo pongo las ideas.
@@ -48,7 +48,7 @@ export function EmptyState({ onPick }: { onPick: (t: string) => void }) {
             <button
               key={t}
               onClick={() => onPick(t)}
-              className="rounded-2xl border border-line bg-paper px-4 py-3 text-left text-sm font-medium shadow-soft transition hover:-translate-y-0.5 hover:border-basil/50"
+              className="rounded-2xl border border-line bg-paper px-4 py-3 text-left text-sm font-medium transition-colors hover:border-basil/50 hover:bg-basil-100/50"
             >
               {t}
             </button>

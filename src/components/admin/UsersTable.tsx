@@ -53,14 +53,14 @@ export function UsersTable({ currentUserId }: { currentUserId: string }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar por nombre o correo"
           aria-label="Buscar usuarios"
-          className="w-full rounded-full border border-line bg-cream px-4 py-2 text-sm outline-none focus:border-basil sm:w-64"
+          className="w-full rounded-full border border-line bg-cream px-4 py-2 text-sm outline-none focus:border-basil focus-visible:ring-2 focus-visible:ring-basil/30 sm:w-64"
         />
       </div>
-      {error && <p role="alert" className="mb-3 rounded-xl bg-tomato-100 px-4 py-2 text-sm text-tomato">{error}</p>}
+      {error && <p role="alert" className="mb-3 rounded-xl bg-tomato-100 px-4 py-2 text-sm text-tomato-700">{error}</p>}
       {notice && <p role="status" className="mb-3 rounded-xl bg-basil-100 px-4 py-2 text-sm text-basil-700">{notice}</p>}
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="border-b border-line text-xs tracking-wider text-muted uppercase">
+          <thead className="border-b border-line text-xs font-semibold text-muted">
             <tr>
               <th className="py-2 pr-3">Usuario</th>
               <th className="py-2 pr-3">Registro</th>
@@ -86,12 +86,12 @@ export function UsersTable({ currentUserId }: { currentUserId: string }) {
                     onChange={(e) => changeRole(u, e.target.value as AdminUser["role"])}
                     aria-label={`Rol de ${u.email}`}
                     title={u.id === currentUserId ? "No puedes cambiar tu propio rol" : undefined}
-                    className={`rounded-full border px-3 py-1.5 text-xs font-bold outline-none disabled:opacity-60 ${
+                    className={`rounded-full border px-3 py-1.5 text-xs font-bold outline-none focus-visible:ring-2 focus-visible:ring-basil/40 disabled:opacity-60 ${
                       u.role === "ADMIN" ? "border-saffron bg-saffron/20" : "border-line bg-cream"
                     }`}
                   >
-                    <option value="USER">USER</option>
-                    <option value="ADMIN">ADMIN</option>
+                    <option value="USER">Usuario</option>
+                    <option value="ADMIN">Admin</option>
                   </select>
                 </td>
               </tr>

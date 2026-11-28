@@ -30,7 +30,7 @@ export function StatsPanel() {
       .catch(() => setError("No se pudieron cargar las estadísticas."));
   }, []);
 
-  if (error) return <p role="alert" className="rounded-2xl bg-tomato-100 px-4 py-3 text-tomato">{error}</p>;
+  if (error) return <p role="alert" className="rounded-2xl bg-tomato-100 px-4 py-3 text-tomato-700">{error}</p>;
   if (!data) return <div className="h-64 animate-pulse rounded-3xl bg-paper" role="status" aria-label="Cargando" />;
 
   const { stats } = data;

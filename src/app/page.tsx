@@ -18,7 +18,7 @@ export default async function Landing() {
   return (
     <main className="bg-cream">
       {/* HERO */}
-      <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-[#203b27] text-cream">
+      <section className="on-dark relative isolate flex min-h-svh flex-col overflow-hidden bg-[#203b27] text-cream">
         <HeroCanvas />
         <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
           <span className="flex items-center gap-2 font-display text-2xl font-semibold">
@@ -76,14 +76,41 @@ export default async function Landing() {
             ¿No te provoca algo? Cambias solo esa comida.
           </p>
         </div>
-        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[2rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-7">
+        {/* Escritorio: matriz 7×3 con las etiquetas de comida una sola vez por fila */}
+        <div className="mt-14 hidden overflow-hidden rounded-[2rem] border border-line bg-paper lg:block">
+          <table className="w-full table-fixed text-sm">
+            <caption className="sr-only">Semana de ejemplo</caption>
+            <thead>
+              <tr className="border-b border-line">
+                <th className="w-28" />
+                {WEEK.map((w) => (
+                  <th key={w.d} scope="col" className="px-4 py-4 text-left font-display text-xl font-semibold">{w.d}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {([["b", "Desayuno", "bg-saffron"], ["l", "Almuerzo", "bg-basil"], ["c", "Cena", "bg-tomato"]] as const).map(([k, label, dot]) => (
+                <tr key={k} className="border-b border-line/60 last:border-0">
+                  <th scope="row" className="px-5 py-4 text-left align-top text-xs font-semibold text-muted">
+                    <span className="inline-flex items-center gap-1.5"><span aria-hidden className={`size-1.5 rounded-full ${dot}`} />{label}</span>
+                  </th>
+                  {WEEK.map((w) => (
+                    <td key={w.d} className="px-4 py-4 align-top font-display leading-snug">{w[k]}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {/* Móvil/tablet: un bloque por día */}
+        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[2rem] border border-line bg-line sm:grid-cols-2 lg:hidden">
           {WEEK.map((w) => (
             <div key={w.d} className="bg-paper p-5">
               <p className="font-display text-2xl font-semibold">{w.d}</p>
               <dl className="mt-4 space-y-3 text-sm">
-                <div><dt className="text-xs font-bold text-[#a26b00]">Desayuno</dt><dd>{w.b}</dd></div>
-                <div><dt className="text-xs font-bold text-basil">Almuerzo</dt><dd>{w.l}</dd></div>
-                <div><dt className="text-xs font-bold text-tomato">Cena</dt><dd>{w.c}</dd></div>
+                <div><dt className="text-xs font-semibold text-muted">Desayuno</dt><dd>{w.b}</dd></div>
+                <div><dt className="text-xs font-semibold text-muted">Almuerzo</dt><dd>{w.l}</dd></div>
+                <div><dt className="text-xs font-semibold text-muted">Cena</dt><dd>{w.c}</dd></div>
               </dl>
             </div>
           ))}
@@ -139,7 +166,7 @@ export default async function Landing() {
         </div>
       </section>
 
-      <footer className="bg-[#203b27] text-cream">
+      <footer className="on-dark bg-[#203b27] text-cream">
         <div className="mx-auto flex max-w-7xl flex-col items-start gap-8 px-5 py-20 sm:px-8 md:flex-row md:items-end md:justify-between">
           <p className="max-w-xl font-display text-4xl leading-tight font-semibold sm:text-5xl">Esta semana, come distinto.</p>
           <Link href={loggedIn ? "/planner" : "/register"} className="rounded-full bg-tomato px-7 py-4 font-bold text-white hover:brightness-110">

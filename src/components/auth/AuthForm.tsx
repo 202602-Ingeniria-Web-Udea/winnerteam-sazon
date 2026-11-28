@@ -32,7 +32,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "register"; next?: st
       {!isLogin && <Field label="Confirmar contraseña" name="confirm" type="password" autoComplete="new-password" required />}
       {next && <input type="hidden" name="next" value={next} />}
       {state?.error && (
-        <p role="alert" className={`rounded-xl px-4 py-3 text-sm ${isInfo ? "bg-basil-100 text-basil-700" : "bg-tomato-100 text-tomato"}`}>
+        <p role="alert" className={`rounded-xl px-4 py-3 text-sm ${isInfo ? "bg-basil-100 text-basil-700" : "bg-tomato-100 text-tomato-700"}`}>
           {state.error}
         </p>
       )}

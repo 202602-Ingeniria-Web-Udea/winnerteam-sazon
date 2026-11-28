@@ -52,7 +52,7 @@ export function Sidebar({ conversations, activeId, open, onClose, onNew, onDelet
         <div className="flex items-center gap-2 p-3">
           <button
             onClick={onNew}
-            className="flex flex-1 items-center justify-center gap-2 rounded-full bg-basil px-4 py-2.5 text-sm font-semibold text-paper hover:bg-basil-700"
+            className="flex flex-1 items-center justify-center gap-2 rounded-full border border-line bg-paper px-4 py-2.5 text-sm font-semibold text-ink hover:border-basil/50 hover:bg-basil-100/50"
           >
             <Plus size={16} /> Nueva conversación
           </button>
@@ -66,7 +66,7 @@ export function Sidebar({ conversations, activeId, open, onClose, onNew, onDelet
           )}
           {Object.entries(groups).map(([label, items]) => (
             <div key={label} className="mt-3">
-              <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wider text-muted">{label}</p>
+              <p className="px-3 pb-1 text-xs font-semibold text-muted">{label}</p>
               <ul>
                 {items.map((c) => (
                   <li key={c.id} className="group relative">
@@ -89,7 +89,7 @@ export function Sidebar({ conversations, activeId, open, onClose, onNew, onDelet
                       </div>
                     ) : confirming === c.id ? (
                       <div className="flex items-center gap-2 rounded-xl bg-tomato-100 px-3 py-2 text-sm">
-                        <span className="flex-1 text-tomato">¿Eliminar?</span>
+                        <span className="flex-1 text-tomato-700">¿Eliminar?</span>
                         <button onClick={() => { setConfirming(null); onDelete(c.id); }} className="rounded-full bg-tomato px-2.5 py-1 text-xs font-bold text-paper">
                           Sí
                         </button>
@@ -120,7 +120,7 @@ export function Sidebar({ conversations, activeId, open, onClose, onNew, onDelet
                         </button>
                         <button
                           onClick={() => setConfirming(c.id)}
-                          className="rounded p-1.5 text-muted hover:bg-paper hover:text-tomato"
+                          className="rounded p-1.5 text-muted hover:bg-paper hover:text-tomato-700"
                           aria-label={`Eliminar ${c.title}`}
                         >
                           <Trash2 size={13} />

@@ -26,7 +26,7 @@ test.describe("Landing", () => {
   test("CP-LAN-03 presenta la semana de ejemplo, el chat y los límites del asistente", async ({ page, landing }) => {
     await landing.goto();
     await expect(page.getByRole("heading", { name: /El lunes es fácil/ })).toBeVisible();
-    await expect(page.getByText("Arroz con pollo y espinaca")).toBeVisible();
+    await expect(page.getByRole("table", { name: "Semana de ejemplo" }).getByText("Arroz con pollo y espinaca")).toBeVisible();
     await expect(page.getByRole("heading", { name: /Pregúntale como a un amigo/ })).toBeVisible();
     await expect(page.getByText("No diagnostica")).toBeVisible();
   });

@@ -5,12 +5,17 @@ import { Copy, X } from "lucide-react";
 import type { WeekPlan } from "@/lib/ai/plan-schema";
 import { shoppingList } from "@/lib/planner";
 
+/** Lista de compras (se muestra dentro de un Sheet). Los marcados se tachan sin cambiar de orden. */
 export function ShoppingList({ plan, week, onClose }: { plan: WeekPlan; week: string; onClose: () => void }) {
   const items = useMemo(() => shoppingList(plan), [plan]);
   const storageKey = `sazon-list-${week}`;
   const [checked, setChecked] = useState<string[]>(() => {
     if (typeof window === "undefined") return [];
-    try { return JSON.parse(localStorage.getItem(storageKey) ?? "[]"); } catch { return []; }
+    try {
+      return JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+    } catch {
+      return [];
+    }
   });
   const [copied, setCopied] = useState(false);
 
@@ -21,37 +26,46 @@ export function ShoppingList({ plan, week, onClose }: { plan: WeekPlan; week: st
   };
 
   const copy = async () => {
-    const text = items.filter((i) => !checked.includes(i.item)).map((i) => `• ${i.item}${i.count > 1 ? ` (x${i.count})` : ""}`).join("\n");
+    const text = items
+      .filter((i) => !checked.includes(i.item))
+      .map((i) => `• ${i.item}${i.count > 1 ? ` (×${i.count})` : ""}`)
+      .join("\n");
     await navigator.clipboard.writeText(`Lista de compras — Sazón\n${text}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
 
+  const done = items.filter((i) => checked.includes(i.item)).length;
+
   return (
-    <section className="mb-6 rounded-3xl border border-line bg-paper p-5 shadow-soft sm:p-7" aria-label="Lista de compras">
-      <div className="mb-4 flex items-center gap-3">
-        <h2 className="mr-auto font-display text-2xl font-semibold">
-          Lista de compras <span className="text-base font-normal text-muted">· {items.length} ingredientes</span>
-        </h2>
+    <section aria-label="Lista de compras" className="flex min-h-0 flex-1 flex-col">
+      <div className="flex items-start gap-3 border-b border-line px-6 pt-6 pb-4">
+        <div className="mr-auto">
+          <h2 id="list-sheet-title" className="font-display text-2xl font-semibold">Lista de compras</h2>
+          <p className="text-sm text-muted tabular-nums">
+            {done} de {items.length} marcados
+          </p>
+        </div>
         <button onClick={copy} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm font-semibold hover:border-basil/50">
-          <Copy size={14} /> {copied ? "¡Copiada!" : "Copiar"}
+          <Copy size={14} aria-hidden /> {copied ? "¡Copiada!" : "Copiar"}
         </button>
-        <button onClick={onClose} className="rounded-full p-2 hover:bg-basil-100" aria-label="Cerrar lista">
+        <button onClick={onClose} className="-mr-2 grid size-10 place-items-center rounded-full hover:bg-basil-100" aria-label="Cerrar lista">
           <X size={18} />
         </button>
       </div>
-      <ul className="columns-1 gap-6 sm:columns-2 lg:columns-4">
-        {items.map(({ item, count }) => (
-          <li key={item} className="break-inside-avoid py-1">
-            <label className="flex cursor-pointer items-start gap-2 text-sm">
-              <input type="checkbox" checked={checked.includes(item)} onChange={() => toggle(item)} className="mt-0.5 accent-basil" />
-              <span className={checked.includes(item) ? "text-muted line-through" : ""}>
-                {item}
-                {count > 1 && <span className="ml-1 text-xs font-bold text-basil">x{count}</span>}
-              </span>
-            </label>
-          </li>
-        ))}
+      <ul className="flex-1 overflow-y-auto px-6 pb-6">
+        {items.map(({ item, count }) => {
+          const isChecked = checked.includes(item);
+          return (
+            <li key={item} className="border-b border-line/60">
+              <label className="flex min-h-11 cursor-pointer items-center gap-3 py-2 text-sm">
+                <input type="checkbox" checked={isChecked} onChange={() => toggle(item)} className="size-5 shrink-0 accent-basil" />
+                <span className={`first-letter:uppercase ${isChecked ? "text-muted line-through" : ""}`}>{item}</span>
+                {count > 1 && <span className="ml-auto text-xs text-muted tabular-nums">×{count}</span>}
+              </label>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

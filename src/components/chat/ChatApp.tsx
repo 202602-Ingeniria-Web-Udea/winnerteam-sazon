@@ -141,7 +141,7 @@ export function ChatApp({ initialConversations, initialId, initialMessages, init
         )}
 
         {error && (
-          <div role="alert" className="mx-auto mb-2 flex w-full max-w-3xl items-center gap-3 rounded-2xl bg-tomato-100 px-4 py-3 text-sm text-tomato">
+          <div role="alert" className="mx-auto mb-2 flex w-full max-w-3xl items-center gap-3 rounded-2xl bg-tomato-100 px-4 py-3 text-sm text-tomato-700">
             <span className="flex-1">{error.message}</span>
             <button
               onClick={() => send(error.retryText, { retry: true })}
