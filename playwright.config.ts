@@ -8,6 +8,8 @@ const baseURL = process.env.E2E_BASE_URL ?? "http://localhost:3000";
 
 export default defineConfig({
   testDir: "./e2e/specs",
+  // Queda registrado en results.json para el reporte de evidencias.
+  metadata: { baseURL },
   outputDir: "./e2e/test-results",
   // Las pruebas comparten base de datos y el límite de peticiones de Groq: se ejecutan en serie.
   fullyParallel: false,

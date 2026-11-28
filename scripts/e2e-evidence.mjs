@@ -59,7 +59,7 @@ const passed = cases.filter((c) => c.status === "passed").length;
 const failed = cases.length - passed;
 const started = new Date(results.stats.startTime);
 const fmtDur = (ms) => (ms >= 60000 ? `${(ms / 60000).toFixed(1)} min` : `${(ms / 1000).toFixed(1)} s`);
-const baseURL = results.config?.projects?.[0]?.use?.baseURL ?? process.env.E2E_BASE_URL ?? "http://localhost:3000";
+const baseURL = results.config?.metadata?.baseURL ?? process.env.E2E_BASE_URL ?? "http://localhost:3000";
 
 let md = `# Reporte de evidencias — Pruebas E2E
 

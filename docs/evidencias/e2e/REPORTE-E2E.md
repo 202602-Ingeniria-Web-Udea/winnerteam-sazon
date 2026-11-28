@@ -3,7 +3,7 @@
 | Dato | Valor |
 |---|---|
 | Aplicación | Sazón — AI Expert Chat de cocina saludable |
-| Ambiente probado | http://localhost:3000 |
+| Ambiente probado | https://winnerteam-sazon.vercel.app |
 | Fecha de ejecución | 28/11/2026, 2:01:55 a. m. (hora Colombia) |
 | Herramienta | Playwright 1.65.1 · Chromium (escritorio 1280×800) y Pixel 7 (móvil) |
 | Proveedor de IA | Groq (respuestas reales, no simuladas) |
