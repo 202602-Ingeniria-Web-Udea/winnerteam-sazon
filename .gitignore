@@ -43,3 +43,6 @@ next-env.d.ts
 !.env.example
 .superpowers/
 .playwright-mcp/
+
+# Prisma client generado
+/src/generated

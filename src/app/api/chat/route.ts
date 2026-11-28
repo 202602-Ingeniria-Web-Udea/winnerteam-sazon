@@ -1,12 +1,12 @@
 import { z } from "zod";
-import { requireRole } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { requireRole } from "@/lib/session";
 import { handleError, jsonError } from "@/lib/http";
 import { getProvider } from "@/lib/ai/provider";
-import { buildContext, buildSystemPrompt } from "@/lib/ai/prompts";
+import { buildContext, buildSystemPrompt, CONTEXT_LIMIT } from "@/lib/ai/prompts";
 import { mapProviderError } from "@/lib/ai/errors";
 import { loadAssistantConfig } from "@/lib/server/assistant";
 import { titleFromMessage } from "@/lib/title";
-import type { ChatMsg } from "@/lib/types";
 
 export const maxDuration = 60;
 
@@ -16,72 +16,56 @@ const STREAM_ERROR = "\u0000ERROR:";
 const BodySchema = z.object({
   conversationId: z.uuid(),
   message: z.string().trim().min(1, "Escribe una pregunta.").max(4000, "El mensaje es demasiado largo (máx. 4000 caracteres)."),
-  /** true cuando se reintenta: el mensaje del usuario ya está guardado. */
+  /** true cuando se reintenta: el mensaje del usuario puede estar ya guardado. */
   retry: z.boolean().optional(),
 });
 
 export async function POST(req: Request) {
   try {
-    const { supabase, profile } = await requireRole();
+    const user = await requireRole();
     const parsed = BodySchema.safeParse(await req.json().catch(() => ({})));
     if (!parsed.success) return jsonError(400, parsed.error.issues[0].message);
     const { conversationId, message, retry } = parsed.data;
 
-    // RLS garantiza que solo se ve la conversación propia; si no existe o es ajena → 404.
-    const { data: conversation } = await supabase
-      .from("conversations")
-      .select("id, title")
-      .eq("id", conversationId)
-      .maybeSingle();
+    // Solo conversaciones propias: si no existe o es de otro usuario → 404.
+    const conversation = await prisma.conversation.findFirst({
+      where: { id: conversationId, userId: user.id },
+      select: { id: true, title: true, _count: { select: { messages: true } } },
+    });
     if (!conversation) return jsonError(404, "Conversación no encontrada.");
 
-    const { count } = await supabase
-      .from("messages")
-      .select("id", { count: "exact", head: true })
-      .eq("conversation_id", conversationId);
-
+    // En un reintento no duplicamos el mensaje si ya quedó guardado como último mensaje.
     let alreadySaved = false;
     if (retry) {
-      const { data: last } = await supabase
-        .from("messages")
-        .select("role, content")
-        .eq("conversation_id", conversationId)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
+      const last = await prisma.message.findFirst({ where: { conversationId }, orderBy: { createdAt: "desc" } });
       alreadySaved = last?.role === "user" && last.content === message;
     }
-    if (!alreadySaved) {
-      const { error } = await supabase
-        .from("messages")
-        .insert({ conversation_id: conversationId, role: "user", content: message });
-      if (error) throw error;
-    }
+    if (!alreadySaved) await prisma.message.create({ data: { conversationId, role: "user", content: message } });
 
-    const isFirst = (count ?? 0) === 0;
-    await supabase
-      .from("conversations")
-      .update({
-        updated_at: new Date().toISOString(),
+    const isFirst = conversation._count.messages === 0;
+    await prisma.conversation.update({
+      where: { id: conversationId },
+      data: {
+        updatedAt: new Date(),
         ...(isFirst && conversation.title === "Nueva conversación" ? { title: titleFromMessage(message) } : {}),
-      })
-      .eq("id", conversationId);
+      },
+    });
 
-    const [{ data: history }, config] = await Promise.all([
-      supabase
-        .from("messages")
-        .select("role, content")
-        .eq("conversation_id", conversationId)
-        .order("created_at", { ascending: false })
-        .limit(20),
-      loadAssistantConfig(supabase),
+    const [history, config] = await Promise.all([
+      prisma.message.findMany({
+        where: { conversationId },
+        orderBy: { createdAt: "desc" },
+        take: CONTEXT_LIMIT,
+        select: { role: true, content: true },
+      }),
+      loadAssistantConfig(),
     ]);
 
     const provider = getProvider();
     const iterator = provider
       .streamChat({
-        system: buildSystemPrompt(config.system_prompt, profile.preferences),
-        messages: buildContext(((history ?? []) as ChatMsg[]).reverse()),
+        system: buildSystemPrompt(config.system_prompt, user.preferences),
+        messages: buildContext(history.reverse()),
         model: config.model,
         temperature: config.temperature,
         maxTokens: config.max_tokens,
@@ -111,8 +95,10 @@ export async function POST(req: Request) {
           controller.enqueue(encoder.encode(`${STREAM_ERROR}${JSON.stringify({ error: e.message, code: e.code })}`));
         } finally {
           if (full.trim()) {
-            await supabase.from("messages").insert({ conversation_id: conversationId, role: "assistant", content: full });
-            await supabase.from("conversations").update({ updated_at: new Date().toISOString() }).eq("id", conversationId);
+            await prisma.$transaction([
+              prisma.message.create({ data: { conversationId, role: "assistant", content: full } }),
+              prisma.conversation.update({ where: { id: conversationId }, data: { updatedAt: new Date() } }),
+            ]);
           }
           controller.close();
         }

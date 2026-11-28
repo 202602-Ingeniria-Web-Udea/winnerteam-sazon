@@ -16,10 +16,10 @@ export interface Preferences {
   dislikes?: string;
 }
 
-export interface Profile {
+export interface CurrentUser {
   id: string;
+  name: string;
   email: string;
-  full_name: string | null;
   role: Role;
   preferences: Preferences;
 }

@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { prisma } from "@/lib/prisma";
+import { requirePageUser } from "@/lib/session";
+import { conversationJSON } from "@/lib/server/serialize";
 import { ChatApp } from "@/components/chat/ChatApp";
 
 export const metadata: Metadata = { title: "Chat · Sazón" };
 
 export default async function ChatPage({ searchParams }: PageProps<"/chat">) {
-  const { q } = await searchParams;
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("conversations")
-    .select("id, title, updated_at")
-    .order("updated_at", { ascending: false });
+  const [{ q }, user] = await Promise.all([searchParams, requirePageUser()]);
+  const rows = await prisma.conversation.findMany({ where: { userId: user.id }, orderBy: { updatedAt: "desc" } });
   return (
     <ChatApp
       key="new"
-      initialConversations={data ?? []}
+      initialConversations={rows.map(conversationJSON)}
       initialId={null}
       initialMessages={[]}
       initialPrompt={typeof q === "string" ? q.slice(0, 4000) : undefined}

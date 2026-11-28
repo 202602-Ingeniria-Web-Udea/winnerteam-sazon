@@ -1,13 +1,11 @@
-import { redirect } from "next/navigation";
-import { getCurrentProfile } from "@/lib/auth";
+import { requirePageUser } from "@/lib/session";
 import { AppNav } from "@/components/app/AppNav";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const profile = await getCurrentProfile();
-  if (!profile) redirect("/login");
+  const user = await requirePageUser();
   return (
     <div className="flex h-dvh flex-col">
-      <AppNav name={profile.full_name ?? profile.email} isAdmin={profile.role === "ADMIN"} />
+      <AppNav name={user.name || user.email} isAdmin={user.role === "ADMIN"} />
       <div className="min-h-0 flex-1">{children}</div>
     </div>
   );

@@ -1,0 +1,88 @@
+// Esquema de Sazón — AI Expert Chat de cocina saludable.
+// Supabase se usa como PostgreSQL; la aplicación accede a los datos con Prisma.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Enum_Role {
+  ADMIN
+  USER
+}
+
+enum Enum_MessageRole {
+  user
+  assistant
+}
+
+model User {
+  id            String            @id @default(uuid())
+  name          String
+  email         String            @unique
+  // Hash bcrypt, nunca la contraseña en texto plano.
+  password      String
+  role          Enum_Role         @default(USER)
+  // Preferencias culinarias: restricciones, alergias, nivel, tiempo, porciones, gustos.
+  preferences   Json              @default("{}")
+  enabled       Boolean           @default(true)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  conversations Conversation[]
+  mealPlans     MealPlan[]
+  configUpdates AssistantConfig[]
+}
+
+model Conversation {
+  id        String    @id @default(uuid())
+  title     String    @default("Nueva conversación")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  messages  Message[]
+
+  @@index([userId, updatedAt(sort: Desc)])
+}
+
+model Message {
+  id             String           @id @default(uuid())
+  role           Enum_MessageRole
+  content        String
+  createdAt      DateTime         @default(now())
+  conversation   Conversation     @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversationId String
+
+  @@index([conversationId, createdAt])
+  @@index([createdAt])
+}
+
+// Un plan por usuario y semana (la semana inicia el lunes).
+model MealPlan {
+  id        String   @id @default(uuid())
+  weekStart DateTime @db.Date
+  // { days: [{ day, breakfast, lunch, dinner }] } validado con Zod (lib/ai/plan-schema.ts)
+  plan      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+
+  @@unique([userId, weekStart])
+}
+
+// Configuración del asistente editable por el ADMIN (fila única id = 1).
+model AssistantConfig {
+  id           Int      @id @default(1)
+  systemPrompt String
+  model        String   @default("openai/gpt-oss-120b")
+  temperature  Float    @default(0.7)
+  maxTokens    Int      @default(1500)
+  updatedAt    DateTime @updatedAt
+  updatedBy    User?    @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+  updatedById  String?
+}

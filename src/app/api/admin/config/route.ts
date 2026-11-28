@@ -1,14 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireRole } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { requireRole } from "@/lib/session";
 import { handleError, jsonError } from "@/lib/http";
 import { loadAssistantConfig, FALLBACK_CONFIG } from "@/lib/server/assistant";
 import { AVAILABLE_MODELS } from "@/lib/ai/prompts";
 
 export async function GET() {
   try {
-    const { supabase } = await requireRole("ADMIN");
-    const config = await loadAssistantConfig(supabase);
+    await requireRole("ADMIN");
+    const config = await loadAssistantConfig();
     return NextResponse.json({ config, defaults: FALLBACK_CONFIG, models: AVAILABLE_MODELS });
   } catch (err) {
     return handleError(err);
@@ -24,18 +25,26 @@ const BodySchema = z.object({
 
 export async function PUT(req: Request) {
   try {
-    const { supabase, user } = await requireRole("ADMIN");
+    const admin = await requireRole("ADMIN");
     const body = BodySchema.safeParse(await req.json().catch(() => ({})));
     if (!body.success) return jsonError(400, body.error.issues[0].message);
-    // RLS (config_update_admin) vuelve a validar que quien escribe sea ADMIN.
-    const { data, error } = await supabase
-      .from("assistant_config")
-      .update({ ...body.data, updated_by: user.id, updated_at: new Date().toISOString() })
-      .eq("id", 1)
-      .select("system_prompt, model, temperature, max_tokens, updated_at")
-      .single();
-    if (error) throw error;
-    return NextResponse.json({ config: { ...data, temperature: Number(data.temperature) } });
+    const data = {
+      systemPrompt: body.data.system_prompt,
+      model: body.data.model,
+      temperature: body.data.temperature,
+      maxTokens: body.data.max_tokens,
+      updatedById: admin.id,
+    };
+    const row = await prisma.assistantConfig.upsert({ where: { id: 1 }, create: { id: 1, ...data }, update: data });
+    return NextResponse.json({
+      config: {
+        system_prompt: row.systemPrompt,
+        model: row.model,
+        temperature: row.temperature,
+        max_tokens: row.maxTokens,
+        updated_at: row.updatedAt.toISOString(),
+      },
+    });
   } catch (err) {
     return handleError(err);
   }

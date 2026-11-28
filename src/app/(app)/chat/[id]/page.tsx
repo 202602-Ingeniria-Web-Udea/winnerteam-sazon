@@ -1,16 +1,26 @@
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { prisma } from "@/lib/prisma";
+import { requirePageUser } from "@/lib/session";
+import { conversationJSON, messageJSON } from "@/lib/server/serialize";
 import { ChatApp } from "@/components/chat/ChatApp";
 
 export default async function ConversationPage({ params }: PageProps<"/chat/[id]">) {
-  const { id } = await params;
+  const [{ id }, user] = await Promise.all([params, requirePageUser()]);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const supabase = await createClient();
-  const [{ data: conversations }, { data: conversation }, { data: messages }] = await Promise.all([
-    supabase.from("conversations").select("id, title, updated_at").order("updated_at", { ascending: false }),
-    supabase.from("conversations").select("id").eq("id", id).maybeSingle(),
-    supabase.from("messages").select("id, role, content").eq("conversation_id", id).order("created_at"),
+  const [conversations, conversation] = await Promise.all([
+    prisma.conversation.findMany({ where: { userId: user.id }, orderBy: { updatedAt: "desc" } }),
+    prisma.conversation.findFirst({
+      where: { id, userId: user.id },
+      include: { messages: { orderBy: { createdAt: "asc" } } },
+    }),
   ]);
   if (!conversation) notFound();
-  return <ChatApp key={id} initialConversations={conversations ?? []} initialId={id} initialMessages={messages ?? []} />;
+  return (
+    <ChatApp
+      key={id}
+      initialConversations={conversations.map(conversationJSON)}
+      initialId={id}
+      initialMessages={conversation.messages.map(messageJSON)}
+    />
+  );
 }

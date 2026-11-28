@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/session";
 import { HeroCanvas } from "@/components/landing/HeroCanvas";
 
 const WEEK = [
@@ -13,9 +13,7 @@ const WEEK = [
 ];
 
 export default async function Landing() {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  const loggedIn = !!data.user;
+  const loggedIn = !!(await getCurrentUser().catch(() => null));
 
   return (
     <main className="bg-cream">
