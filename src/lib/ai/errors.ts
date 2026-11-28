@@ -28,7 +28,10 @@ export class AIError extends Error {
 /** Traduce errores del SDK del proveedor a un AIError con mensaje amigable. */
 export function mapProviderError(err: unknown): AIError {
   if (err instanceof AIError) return err;
-  const e = (err ?? {}) as { status?: number; name?: string; code?: string };
+  const e = (err ?? {}) as { status?: number; name?: string; code?: string; message?: string; error?: { code?: string; error?: { code?: string } } };
+  // El modelo generó JSON que no cumple el formato pedido: se puede reintentar.
+  if (e.error?.code === "json_validate_failed" || e.error?.error?.code === "json_validate_failed" || e.message?.includes("json_validate_failed"))
+    return new AIError("BAD_OUTPUT", err);
   if (e.status === 429) return new AIError("RATE_LIMIT", err);
   if (e.status === 401 || e.status === 403) return new AIError("AUTH", err);
   if (e.name === "APIConnectionTimeoutError" || e.code === "ETIMEDOUT" || e.status === 408 || e.status === 504)

@@ -96,3 +96,18 @@ describe("mapProviderError", () => {
     expect(mapProviderError(new Error("x")).code).toBe("UNKNOWN");
   });
 });
+
+describe("salida estructurada del planificador", () => {
+  it("json_validate_failed del proveedor → BAD_OUTPUT (reintentable)", () => {
+    const e = mapProviderError({ status: 400, error: { error: { code: "json_validate_failed" } } });
+    expect(e.code).toBe("BAD_OUTPUT");
+  });
+  it("los JSON Schema estrictos exigen todos los campos y no admiten propiedades extra", async () => {
+    const { PLAN_JSON_SCHEMA, MEAL_JSON_SCHEMA } = await import("./plan-schema");
+    expect(MEAL_JSON_SCHEMA.required).toEqual(["name", "description", "time_minutes", "ingredients", "tip"]);
+    expect(MEAL_JSON_SCHEMA.additionalProperties).toBe(false);
+    const day = PLAN_JSON_SCHEMA.properties.days.items;
+    expect(day.required).toEqual(["day", "breakfast", "lunch", "dinner"]);
+    expect(day.additionalProperties).toBe(false);
+  });
+});

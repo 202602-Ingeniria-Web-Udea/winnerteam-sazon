@@ -41,7 +41,9 @@ export const groqProvider: AIProvider = {
         temperature: opts.temperature,
         max_completion_tokens: opts.maxTokens,
         reasoning_effort: "low",
-        response_format: { type: "json_object" },
+        response_format: opts.jsonSchema
+          ? { type: "json_schema", json_schema: { name: opts.jsonSchema.name, schema: opts.jsonSchema.schema, strict: true } }
+          : { type: "json_object" },
       });
       return res.choices[0]?.message?.content ?? "";
     } catch (err) {

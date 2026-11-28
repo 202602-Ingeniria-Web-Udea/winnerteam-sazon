@@ -416,22 +416,12 @@ Lo siento, pero no puedo ayudar con eso.
 
 </details>
 
-## Pruebas funcionales y de seguridad (E2E)
+## Pruebas funcionales, de seguridad y responsividad (E2E)
 
-| Prueba | Resultado esperado | Resultado |
-|---|---|---|
-| Visitar `/chat` sin sesión | Redirige a `/login?next=/chat` | ✅ |
-| Registro e inicio de sesión | Crea perfil USER vía trigger y abre sesión | ✅ |
-| USER llama a `/api/admin/stats`, `/users`, `/config` (GET y PUT), `PATCH /users/:id` | 403 en los 5 | ✅ |
-| USER pide una conversación ajena | 404 (RLS) | ✅ |
-| USER intenta `PATCH profiles.role` directo en la API REST de Supabase | 403 (sin privilegio de columna) | ✅ |
-| USER llama `rpc/admin_set_role` directo | `forbidden` | ✅ |
-| USER actualiza `assistant_config` directo | 0 filas afectadas (RLS) | ✅ |
-| Rol `anon` lee `profiles` | `permission denied` | ✅ |
-| ADMIN intenta quitarse su propio rol | 400 con mensaje claro | ✅ |
-| ADMIN guarda un System Prompt de menos de 50 caracteres | 400 con mensaje de validación | ✅ |
-| Generar plan semanal | 7 días × 3 comidas validados con Zod y guardados | ✅ |
-| "Otra idea" en una comida | Reemplaza solo esa comida, sin repetir platos | ✅ |
-| Preferencias con alergia al maní | El plan evita el maní (p. ej. "granola sin maní") | ✅ |
+Las pruebas automatizadas de extremo a extremo (Playwright) cubren autenticación, roles, chat, historial,
+planificador, administración, seguridad de la API y móvil, con casos trazables (CP-xx) y capturas como evidencia:
+**[docs/evidencias/e2e/REPORTE-E2E.md](evidencias/e2e/REPORTE-E2E.md)**. Código de las pruebas en [`e2e/`](../e2e/).
 
-Pruebas unitarias: `npm test` (Vitest) cubre construcción del System Prompt y del contexto (20 mensajes), esquema del plan, errores del proveedor, guardas de rol, títulos, semanas y lista de compras.
+Pruebas unitarias: `npm test` (Vitest) cubre construcción del System Prompt y del contexto (20 mensajes), esquemas
+del plan (Zod y JSON Schema estricto), errores del proveedor, respaldo de modelo ante 429, JWT de sesión, guardas de
+rol, títulos, semanas y lista de compras.

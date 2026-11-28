@@ -35,3 +35,40 @@ export const PLAN_JSON_INSTRUCTIONS = `Responde ÚNICAMENTE con un objeto JSON v
 - "name": nombre atractivo del plato. "description": una frase apetitosa. "time_minutes": entero. "ingredients": lista corta de ingredientes con cantidad para las porciones indicadas. "tip": consejo saludable breve.`;
 
 export const MEAL_JSON_INSTRUCTIONS = `Responde ÚNICAMENTE con un objeto JSON válido con esta forma: {"name":"...","description":"...","time_minutes":15,"ingredients":["..."],"tip":"..."}`;
+
+// JSON Schema para "Structured Outputs" de Groq en modo estricto: la generación queda
+// restringida a esta forma (evita JSON mal formado en respuestas largas).
+export const MEAL_JSON_SCHEMA = {
+  type: "object",
+  properties: {
+    name: { type: "string" },
+    description: { type: "string" },
+    time_minutes: { type: "integer" },
+    ingredients: { type: "array", items: { type: "string" } },
+    tip: { type: "string" },
+  },
+  required: ["name", "description", "time_minutes", "ingredients", "tip"],
+  additionalProperties: false,
+} as const;
+
+export const PLAN_JSON_SCHEMA = {
+  type: "object",
+  properties: {
+    days: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          day: { type: "string" },
+          breakfast: MEAL_JSON_SCHEMA,
+          lunch: MEAL_JSON_SCHEMA,
+          dinner: MEAL_JSON_SCHEMA,
+        },
+        required: ["day", "breakfast", "lunch", "dinner"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["days"],
+  additionalProperties: false,
+} as const;

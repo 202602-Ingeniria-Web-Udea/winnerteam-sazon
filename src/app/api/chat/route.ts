@@ -5,6 +5,7 @@ import { handleError, jsonError } from "@/lib/http";
 import { getProvider } from "@/lib/ai/provider";
 import { buildContext, buildSystemPrompt, CONTEXT_LIMIT } from "@/lib/ai/prompts";
 import { mapProviderError } from "@/lib/ai/errors";
+import { withModelFallback } from "@/lib/ai/fallback";
 import { loadAssistantConfig } from "@/lib/server/assistant";
 import { titleFromMessage } from "@/lib/title";
 
@@ -62,19 +63,18 @@ export async function POST(req: Request) {
     ]);
 
     const provider = getProvider();
-    const iterator = provider
-      .streamChat({
-        system: buildSystemPrompt(config.system_prompt, user.preferences),
-        messages: buildContext(history.reverse()),
-        model: config.model,
-        temperature: config.temperature,
-        maxTokens: config.max_tokens,
-      })
-      [Symbol.asyncIterator]();
+    const system = buildSystemPrompt(config.system_prompt, user.preferences);
+    const messages = buildContext(history.reverse());
 
     // Leemos el primer fragmento antes de responder: si el proveedor falla de entrada,
     // devolvemos un error HTTP claro (el mensaje del usuario ya quedó guardado).
-    const first = await iterator.next();
+    // Si el modelo configurado no tiene cuota (429), se usa otro modelo de respaldo.
+    const { iterator, first, model } = await withModelFallback(config.model, async (model) => {
+      const it = provider
+        .streamChat({ system, messages, model, temperature: config.temperature, maxTokens: config.max_tokens })
+        [Symbol.asyncIterator]();
+      return { iterator: it, first: await it.next(), model };
+    });
 
     const encoder = new TextEncoder();
     const stream = new ReadableStream<Uint8Array>({
@@ -110,6 +110,7 @@ export async function POST(req: Request) {
         "Content-Type": "text/plain; charset=utf-8",
         "Cache-Control": "no-store",
         "X-AI-Provider": provider.name,
+        "X-AI-Model": model,
       },
     });
   } catch (err) {

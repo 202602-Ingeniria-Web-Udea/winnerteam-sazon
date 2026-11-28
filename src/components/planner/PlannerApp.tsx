@@ -155,11 +155,11 @@ export function PlannerApp({ initialPreferences, openPreferences }: { initialPre
             </Button>
           </div>
         ) : (
-          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pt-2 pb-4 xl:grid xl:grid-cols-7 xl:overflow-visible">
+          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pt-2 pb-4 2xl:grid 2xl:grid-cols-7 2xl:overflow-visible">
             {row.plan.days.map((d, i) => (
               <section
                 key={d.day}
-                className={`flex w-[78vw] max-w-xs shrink-0 snap-start flex-col gap-3 sm:w-72 xl:w-auto xl:max-w-none ${
+                className={`flex w-[78vw] max-w-xs shrink-0 snap-start flex-col gap-3 sm:w-72 2xl:w-auto 2xl:max-w-none ${
                   i === todayIndex ? "rounded-3xl ring-2 ring-saffron ring-offset-4 ring-offset-cream" : ""
                 }`}
                 aria-label={d.day}
@@ -192,7 +192,7 @@ function PlanSkeleton({ label }: { label: string }) {
   return (
     <div role="status" aria-live="polite">
       <p className="mb-4 text-sm font-semibold text-basil">{label}</p>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 xl:grid-cols-7">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 2xl:grid-cols-7">
         {Array.from({ length: 7 }).map((_, i) => (
           <div key={i} className="space-y-3">
             <div className="h-6 w-20 animate-pulse rounded bg-line" />

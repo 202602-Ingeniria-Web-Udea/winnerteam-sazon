@@ -46,3 +46,8 @@ next-env.d.ts
 
 # Prisma client generado
 /src/generated
+
+# Playwright (artefactos locales; la evidencia versionada está en docs/evidencias/e2e)
+/e2e/test-results
+/e2e/report
+/e2e/results

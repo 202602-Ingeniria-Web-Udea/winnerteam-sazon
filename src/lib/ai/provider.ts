@@ -9,6 +9,8 @@ export interface ChatOptions {
   model: string;
   temperature: number;
   maxTokens: number;
+  /** JSON Schema para salida estructurada estricta (solo completeJSON). */
+  jsonSchema?: { name: string; schema: Record<string, unknown> };
 }
 
 export interface AIProvider {
