@@ -10,10 +10,10 @@ e2e/
   specs/        Casos de prueba por módulo, con ID trazable (CP-<MÓDULO>-<n>)
     01-landing.spec.ts            CP-LAN    landing 3D, parallax, contenido
     02-auth.spec.ts               CP-AUTH   registro, login, logout, sesión httpOnly, token manipulado
-    03-chat.spec.ts               CP-CHAT   respuesta IA, contexto, historial, renombrar/eliminar, sugerencias
+    03-chat.spec.ts               CP-CHAT   respuesta IA, contexto, historial, renombrar/eliminar, sugerencias, error del proveedor + reintentar
     04-ai-specialization.spec.ts  CP-IA     fuera de dominio, límites médicos, incertidumbre, alergias
     05-planner.spec.ts            CP-PLAN   plan 7×3 sin repetir, "otra idea", lista de compras, receta→chat
-    06-admin.spec.ts              CP-ADM    acceso por rol, estadísticas, cambio de roles, configuración
+    06-admin.spec.ts              CP-ADM    acceso por rol, estadísticas, cambio de roles, activar/desactivar usuarios, configuración
     07-security-api.spec.ts       CP-SEC    401 sin sesión, 403 para USER, 404 en recursos ajenos, validaciones
     08-responsive.spec.ts         CP-RES    móvil (Pixel 7): landing, formularios, chat con historial desplegable
   support/

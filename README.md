@@ -6,7 +6,7 @@ Proyecto integrador de **Ingeniería Web** (Taller 2 + Proyecto de IA) · Docent
 
 - **Aplicación desplegada:** https://winnerteam-sazon.vercel.app
 - **Pruebas del asistente (13 preguntas con respuestas reales):** [docs/PRUEBAS.md](docs/PRUEBAS.md)
-- **Reporte de pruebas E2E con evidencias (32 casos):** [docs/evidencias/e2e/REPORTE-E2E.md](docs/evidencias/e2e/REPORTE-E2E.md)
+- **Reporte de pruebas E2E con evidencias (34 casos):** [docs/evidencias/e2e/REPORTE-E2E.md](docs/evidencias/e2e/REPORTE-E2E.md)
 
 ## Integrantes — equipo winnerteam
 
@@ -24,7 +24,7 @@ Proyecto integrador de **Ingeniería Web** (Taller 2 + Proyecto de IA) · Docent
 | **Chat** | Crear, renombrar y eliminar conversaciones; historial agrupado por fecha; respuestas en streaming con Markdown; contexto de los últimos 20 mensajes; sugerencias según la hora; estados de carga y errores con "Reintentar". |
 | **Especialización** | System Prompt con identidad, dominio, comportamiento, límites y formato; preferencias del usuario (alergias, restricciones, tiempo, porciones) inyectadas en el contexto. |
 | **Planificador** | 21 comidas sin repetir con **Structured Outputs** (JSON Schema estricto) validadas con Zod, "otra idea" por comida, "ver receta en el chat", lista de compras agrupada y navegación por semanas. |
-| **Administración** | Estadísticas generales (usuarios, conversaciones, mensajes, planes, mensajes por día, usuarios más activos), gestión de usuarios y roles, configuración del asistente (System Prompt, modelo, temperatura, máx. tokens). |
+| **Administración** | Estadísticas generales (usuarios, conversaciones, mensajes, planes, mensajes por día, usuarios más activos), gestión de usuarios (cambiar rol, activar o desactivar cuentas: un usuario desactivado pierde la sesión al instante) y configuración del asistente (System Prompt, modelo, temperatura, máx. tokens). |
 | **Resiliencia de IA** | Si el modelo configurado llega a su límite de uso (429), se reintenta automáticamente con otro modelo de Groq; errores traducidos a mensajes claros. |
 | **Modo simulado** | `AI_PROVIDER=mock` responde sin llamar a ningún modelo (endpoint simulado del Taller 2 y respaldo para demos). |
 
@@ -140,7 +140,7 @@ erDiagram
 
 **Seguridad de los datos**
 - Toda consulta de Prisma filtra por el `userId` de la sesión: un usuario solo ve y modifica sus conversaciones, mensajes y planes. Un recurso ajeno responde 404.
-- El rol nunca se toma del cliente; solo un ADMIN puede cambiarlo, y no puede quitarse su propio rol.
+- El rol nunca se toma del cliente; solo un ADMIN puede cambiarlo o desactivar cuentas, y no puede quitarse su propio rol ni desactivarse a sí mismo.
 - La migración `habilitar_rls` activa Row Level Security sin políticas en todas las tablas. Así la Data API pública de Supabase no puede leer nada (por ejemplo, los hashes de contraseña), mientras que Prisma, que se conecta como dueño de las tablas, funciona normal.
 - Borrar una conversación elimina sus mensajes en cascada.
 
@@ -202,15 +202,15 @@ Para promover manualmente a un administrador: `update "User" set role = 'ADMIN' 
 | `npm run dev` | Servidor de desarrollo |
 | `npm run build` / `npm start` | `prisma generate` + compilación, y servidor de producción |
 | `npm run db:migrate` / `npm run db:seed` | Migraciones de Prisma y datos iniciales |
-| `npm test` | Pruebas unitarias (Vitest, 34 casos) |
-| `npm run test:e2e` | Pruebas E2E (Playwright, 32 casos; ver [e2e/README.md](e2e/README.md)) |
+| `npm test` | Pruebas unitarias (Vitest, 36 casos) |
+| `npm run test:e2e` | Pruebas E2E (Playwright, 34 casos; ver [e2e/README.md](e2e/README.md)) |
 | `npm run e2e:evidence` | Genera el reporte de evidencias en `docs/evidencias/e2e/` |
 | `npm run lint` | ESLint |
 
 ## Pruebas
 
 - **Unitarias (Vitest):** construcción del System Prompt y del contexto, esquemas del plan, errores del proveedor, respaldo de modelo, JWT de sesión, guardas de rol, utilidades del planificador.
-- **E2E (Playwright):** 32 casos trazables (CP-xx) sobre la app real con Groq: landing 3D, autenticación, chat, especialización de IA, planificador, administración, seguridad de la API (401/403/404/validaciones) y móvil. → [Reporte con evidencias](docs/evidencias/e2e/REPORTE-E2E.md)
+- **E2E (Playwright):** 34 casos trazables (CP-xx) sobre la app real con Groq: landing 3D, autenticación, chat, especialización de IA, planificador, administración, seguridad de la API (401/403/404/validaciones) y móvil. → [Reporte con evidencias](docs/evidencias/e2e/REPORTE-E2E.md)
 - **Pruebas del asistente:** 13 preguntas del dominio, fuera del dominio y de límites, con las respuestas reales y su evaluación. → [docs/PRUEBAS.md](docs/PRUEBAS.md)
 
 ## Despliegue

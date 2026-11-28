@@ -48,7 +48,7 @@ async function generateValidated<T>(
       temperature: Math.min(config.temperature, 0.8),
       maxTokens,
       jsonSchema,
-    }));
+    }), { retryAfterMs: 8000 });
     } catch (err) {
       // JSON rechazado por el proveedor: reintentar; cualquier otro error (429, auth…) se propaga.
       if (err instanceof AIError && err.code === "BAD_OUTPUT") {
@@ -79,7 +79,7 @@ export async function generateWeekPlan(config: AssistantConfig, prefs: Preferenc
   ]
     .filter(Boolean)
     .join("\n");
-  const plan = await generateValidated(PlanSchema, { name: "plan_semanal", schema: PLAN_JSON_SCHEMA }, system, user, config, 5000);
+  const plan = await generateValidated(PlanSchema, { name: "plan_semanal", schema: PLAN_JSON_SCHEMA }, system, user, config, 4000);
   return { days: plan.days.map((d, i) => ({ ...d, day: DAYS[i] })) };
 }
 

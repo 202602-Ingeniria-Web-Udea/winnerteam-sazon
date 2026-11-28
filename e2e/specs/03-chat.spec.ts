@@ -56,4 +56,35 @@ test.describe("Chat con el asistente", () => {
     await expect(page.getByText(question).first()).toBeVisible();
     await expect(chat.assistantMessages()).toHaveCount(1);
   });
+
+  test("CP-CHAT-05 si el proveedor de IA falla, muestra el error y 'Reintentar' recupera la respuesta", async ({ user, chat, page }, testInfo) => {
+    void user;
+    await chat.goto();
+    // Simula que Groq rechaza la solicitud por límite de uso (respuesta real de la API ante un 429).
+    await page.route("**/api/chat", (route) =>
+      route.fulfill({
+        status: 429,
+        contentType: "application/json",
+        body: JSON.stringify({ error: "Hay mucha demanda en este momento. Intenta de nuevo en unos segundos.", code: "RATE_LIMIT" }),
+      }),
+    );
+    const question = "Idea de cena con lentejas";
+    await chat.input().fill(question);
+    await page.getByRole("button", { name: "Enviar" }).click();
+    const alert = page.getByRole("alert").filter({ hasText: "mucha demanda" });
+    await expect(alert).toBeVisible();
+    const messages = page.locator('[aria-live="polite"]'); // lista de mensajes
+    await expect(messages.getByText(question, { exact: true })).toHaveCount(1); // el mensaje del usuario no se pierde
+    await evidence(page, testInfo, "error del proveedor con reintentar");
+
+    await page.unroute("**/api/chat");
+    const response = page.waitForResponse((r) => r.url().endsWith("/api/chat"));
+    await alert.getByRole("button", { name: "Reintentar" }).click();
+    await (await response).finished();
+    await expect(chat.assistantMessages()).toHaveCount(1);
+    await expect(alert).toHaveCount(0);
+    await page.reload();
+    await expect(messages.getByText(question, { exact: true })).toHaveCount(1); // el reintento no duplica la pregunta
+    await expect(chat.assistantMessages()).toHaveCount(1);
+  });
 });

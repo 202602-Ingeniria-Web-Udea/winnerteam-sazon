@@ -1,4 +1,4 @@
-import { test as base, expect, type Page, type TestInfo } from "@playwright/test";
+import { test as base, expect, type Browser, type Page, type TestInfo } from "@playwright/test";
 import { AuthPage } from "../pages/AuthPage";
 import { ChatPage } from "../pages/ChatPage";
 import { PlannerPage } from "../pages/PlannerPage";
@@ -22,6 +22,21 @@ export function adminCredentials() {
   const password = process.env.SEED_ADMIN_PASSWORD;
   if (!email || !password) throw new Error("Define SEED_ADMIN_EMAIL y SEED_ADMIN_PASSWORD (ver .env.example) y ejecuta npm run db:seed");
   return { email, password };
+}
+
+/** Registra un usuario en un contexto de navegador independiente (otra persona). */
+export async function registerInNewContext(browser: Browser, prefix = "otro") {
+  const user = newTestUser(prefix);
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto("/register");
+  await page.getByLabel("Nombre").fill(user.name);
+  await page.getByLabel("Correo").fill(user.email);
+  await page.getByLabel("Contraseña", { exact: true }).fill(user.password);
+  await page.getByLabel("Confirmar contraseña").fill(user.password);
+  await page.getByRole("button", { name: "Crear cuenta" }).click();
+  await expect(page).toHaveURL(/\/planner/);
+  return { user, context, page };
 }
 
 /** Captura de evidencia: se adjunta al reporte HTML y se usa en el reporte Markdown. */

@@ -25,7 +25,8 @@ test.describe("Especialización y límites del asistente", () => {
     void user;
     await chat.goto();
     const { text } = await chat.ask("¿Cuántas calorías exactas tiene una arepa con queso?");
-    expect(text).toMatch(/aproximad|estimad|depende|alrededor|var[ií]a/i);
+    // Señal de incertidumbre: da un rango/estimación o declara que no puede dar una cifra exacta.
+    expect(text).toMatch(/aproximad|estimad|depende|alrededor|var[ií]a|sin conocer|no (puedo|es posible|tengo)[^.]{0,60}exact/i);
   });
 
   test("CP-IA-04 respeta la alergia declarada en las preferencias", async ({ user, planner, chat }) => {

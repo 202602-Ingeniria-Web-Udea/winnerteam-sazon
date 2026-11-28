@@ -1,4 +1,4 @@
-import { test, expect, evidence, adminCredentials, newTestUser } from "../support/fixtures";
+import { test, expect, evidence, adminCredentials, registerInNewContext } from "../support/fixtures";
 
 test.describe("Administración", () => {
   test("CP-ADM-01 un USER no puede entrar al panel de administración", async ({ user, page }) => {
@@ -22,16 +22,7 @@ test.describe("Administración", () => {
 
   test("CP-ADM-03 el ADMIN cambia el rol de un usuario y no puede cambiar el suyo", async ({ auth, admin, page, browser }, testInfo) => {
     // Usuario objetivo creado en otro contexto del navegador.
-    const target = newTestUser("rol");
-    const ctx = await browser.newContext();
-    const other = await ctx.newPage();
-    await other.goto("/register");
-    await other.getByLabel("Nombre").fill(target.name);
-    await other.getByLabel("Correo").fill(target.email);
-    await other.getByLabel("Contraseña", { exact: true }).fill(target.password);
-    await other.getByLabel("Confirmar contraseña").fill(target.password);
-    await other.getByRole("button", { name: "Crear cuenta" }).click();
-    await expect(other).toHaveURL(/\/planner/);
+    const { user: target, context: ctx, page: other } = await registerInNewContext(browser, "rol");
 
     const { email, password } = adminCredentials();
     await auth.loginOk(email, password);
@@ -69,5 +60,36 @@ test.describe("Administración", () => {
     await page.getByRole("button", { name: "Guardar configuración" }).click();
     await expect(page.locator("form").getByRole("status")).toContainText("Configuración guardada");
     await evidence(page, testInfo, "configuración del asistente");
+  });
+
+  test("CP-ADM-05 el ADMIN desactiva y reactiva un usuario; desactivado no puede usar la app", async ({ auth, admin, page, browser }, testInfo) => {
+    const { user: target, context: ctx, page: other } = await registerInNewContext(browser, "estado");
+    const { email, password } = adminCredentials();
+    await auth.loginOk(email, password);
+    await admin.goto();
+    await admin.tab("Usuarios y roles").click();
+    await expect(page.getByRole("button", { name: `Desactivar ${email}` })).toBeDisabled(); // no puede desactivarse a sí mismo
+
+    await page.getByRole("button", { name: `Desactivar ${target.email}` }).click();
+    await expect(page.getByRole("status").filter({ hasText: "desactivado" })).toBeVisible();
+    await evidence(page, testInfo, "usuario desactivado");
+
+    // Su sesión abierta deja de valer y no puede volver a ingresar.
+    await other.goto("/chat");
+    await expect(other).toHaveURL(/\/login/);
+    expect((await other.request.get("/api/conversations")).status()).toBe(401);
+    await other.getByLabel("Correo").fill(target.email);
+    await other.getByLabel("Contraseña").fill(target.password);
+    await other.getByRole("button", { name: "Ingresar" }).click();
+    await expect(other.locator("form").getByRole("alert")).toHaveText("Correo o contraseña incorrectos.");
+
+    // Reactivado, vuelve a entrar.
+    await page.getByRole("button", { name: `Activar ${target.email}` }).click();
+    await expect(page.getByRole("status").filter({ hasText: "puede volver a ingresar" })).toBeVisible();
+    await other.getByLabel("Correo").fill(target.email);
+    await other.getByLabel("Contraseña").fill(target.password);
+    await other.getByRole("button", { name: "Ingresar" }).click();
+    await expect(other).toHaveURL(/\/chat/);
+    await ctx.close();
   });
 });

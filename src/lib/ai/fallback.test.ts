@@ -30,3 +30,25 @@ describe("respaldo de modelo ante límite de uso", () => {
     await expect(withModelFallback("openai/gpt-oss-120b", async () => { throw new AIError("RATE_LIMIT"); })).rejects.toMatchObject({ code: "RATE_LIMIT" });
   });
 });
+
+describe("espera y reintento cuando todos los modelos están limitados", () => {
+  it("con retryAfterMs, espera y recorre la cadena una vez más", async () => {
+    let calls = 0;
+    const out = await withModelFallback(
+      "openai/gpt-oss-120b",
+      async (m) => {
+        calls++;
+        if (calls <= 3) throw new AIError("RATE_LIMIT"); // los 3 modelos sin cuota en la primera pasada
+        return `ok:${m}`;
+      },
+      { retryAfterMs: 1 },
+    );
+    expect(out).toBe("ok:openai/gpt-oss-120b");
+    expect(calls).toBe(4);
+  });
+  it("sin retryAfterMs no reintenta (el chat responde de inmediato)", async () => {
+    let calls = 0;
+    await expect(withModelFallback("openai/gpt-oss-120b", async () => { calls++; throw new AIError("RATE_LIMIT"); })).rejects.toMatchObject({ code: "RATE_LIMIT" });
+    expect(calls).toBe(3);
+  });
+});

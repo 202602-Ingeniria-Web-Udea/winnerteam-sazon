@@ -7,6 +7,7 @@ interface AdminUser {
   email: string;
   full_name: string | null;
   role: "ADMIN" | "USER";
+  enabled: boolean;
   created_at: string;
   conversations: number;
   plans: number;
@@ -41,6 +42,23 @@ export function UsersTable({ currentUserId }: { currentUserId: string }) {
     setNotice(`${u.full_name ?? u.email} ahora es ${role}.`);
   };
 
+  const toggleEnabled = async (u: AdminUser) => {
+    const enabled = !u.enabled;
+    setBusy(u.id);
+    setError(null);
+    setNotice(null);
+    const res = await fetch(`/api/admin/users/${u.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ enabled }),
+    });
+    const data = await res.json().catch(() => ({}));
+    setBusy(null);
+    if (!res.ok) return setError(data.error ?? "No se pudo cambiar el estado.");
+    setUsers((list) => list?.map((x) => (x.id === u.id ? { ...x, enabled } : x)) ?? null);
+    setNotice(`${u.full_name ?? u.email} ${enabled ? "puede volver a ingresar" : "fue desactivado y ya no puede ingresar"}.`);
+  };
+
   if (!users && !error) return <div className="h-64 animate-pulse rounded-3xl bg-paper" role="status" aria-label="Cargando" />;
   const filtered = (users ?? []).filter((u) => `${u.email} ${u.full_name ?? ""}`.toLowerCase().includes(query.toLowerCase()));
 
@@ -59,14 +77,15 @@ export function UsersTable({ currentUserId }: { currentUserId: string }) {
       {error && <p role="alert" className="mb-3 rounded-xl bg-tomato-100 px-4 py-2 text-sm text-tomato-700">{error}</p>}
       {notice && <p role="status" className="mb-3 rounded-xl bg-basil-100 px-4 py-2 text-sm text-basil-700">{notice}</p>}
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] text-left text-sm">
+        <table className="w-full min-w-[720px] text-left text-sm">
           <thead className="border-b border-line text-xs font-semibold text-muted">
             <tr>
               <th className="py-2 pr-3">Usuario</th>
               <th className="py-2 pr-3">Registro</th>
               <th className="py-2 pr-3 text-right">Conversaciones</th>
               <th className="py-2 pr-3 text-right">Planes</th>
-              <th className="py-2">Rol</th>
+              <th className="py-2 pr-3">Rol</th>
+              <th className="py-2">Estado</th>
             </tr>
           </thead>
           <tbody>
@@ -93,6 +112,21 @@ export function UsersTable({ currentUserId }: { currentUserId: string }) {
                     <option value="USER">Usuario</option>
                     <option value="ADMIN">Admin</option>
                   </select>
+                </td>
+                <td className="py-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleEnabled(u)}
+                    disabled={busy === u.id || u.id === currentUserId}
+                    aria-label={`${u.enabled ? "Desactivar" : "Activar"} ${u.email}`}
+                    title={u.id === currentUserId ? "No puedes desactivar tu propia cuenta" : undefined}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition disabled:opacity-60 ${
+                      u.enabled ? "border-line bg-paper hover:border-tomato/50 hover:text-tomato-700" : "border-tomato/40 bg-tomato-100 text-tomato-700 hover:border-basil/50"
+                    }`}
+                  >
+                    <span aria-hidden className={`size-1.5 rounded-full ${u.enabled ? "bg-basil" : "bg-tomato"}`} />
+                    {u.enabled ? "Activo" : "Desactivado"}
+                  </button>
                 </td>
               </tr>
             ))}

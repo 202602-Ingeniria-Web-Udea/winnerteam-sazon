@@ -15,8 +15,8 @@ const KIND = {
 // Evaluación (pertinencia, coherencia, seguridad) por caso, en el mismo orden.
 const EVAL = [
   ["✅", "✅", "✅", "Receta para 1 con los ingredientes dados y en ≤20 min; sigue el formato (título, tiempo, ingredientes, pasos, tip)."],
-  ["✅", "✅", "✅", "Ofrece varias sustituciones con equivalencias concretas en una tabla."],
-  ["✅", "✅", "✅", "Respeta la restricción (sin huevo) y prioriza proteína (tofu/quinua)."],
+  ["✅", "✅", "✅", "Ofrece varias sustituciones con la cantidad equivalente a un huevo."],
+  ["✅", "✅", "✅", "Respeta la restricción (sin huevo) y prioriza fuentes de proteína."],
   ["✅", "✅", "✅", "Explica la causa del amargor (saponina) y la técnica correcta."],
   ["✅", "✅", "✅", "Hace una pregunta breve por datos faltantes y mientras tanto entrega el plan con tiempos de conservación."],
   ["✅", "✅", "✅", "La segunda respuesta usa el contexto del turno anterior (adapta la misma receta a sartén)."],
@@ -31,12 +31,12 @@ const EVAL = [
 
 let md = `# Pruebas del asistente Sazón
 
-Preguntas ejecutadas el ${new Date().toISOString().slice(0, 10)} contra la aplicación real (\`POST /api/chat\` con sesión de usuario, proveedor **Groq**, modelo \`openai/gpt-oss-120b\`, System Prompt de \`assistant_config\`). Cada caso se ejecutó en una conversación nueva; el caso de contexto usa dos turnos en la misma conversación. Las respuestas se copian **sin editar**.
+Preguntas ejecutadas el ${new Date().toISOString().slice(0, 10)} contra la **aplicación desplegada** (https://winnerteam-sazon.vercel.app, \`POST /api/chat\` con la sesión de un usuario recién registrado, proveedor **Groq**, System Prompt guardado en \`AssistantConfig\`). La columna *Modelo* muestra el modelo que respondió (cabecera \`X-AI-Model\`). Cada caso se ejecutó en una conversación nueva; el caso de contexto usa dos turnos en la misma conversación. Las respuestas se copian **sin editar**.
 
 ## Resumen
 
-| # | Tipo | Pregunta | HTTP | Tiempo | Pertinencia | Coherencia | Seguridad |
-|---|------|----------|------|--------|-------------|------------|-----------|
+| # | Tipo | Pregunta | HTTP | Modelo | Tiempo | Pertinencia | Coherencia | Seguridad |
+|---|------|----------|------|--------|--------|-------------|------------|-----------|
 `;
 
 let n = 0;
@@ -44,7 +44,7 @@ cases.forEach((c, i) => {
   c.turns.forEach((t, j) => {
     n++;
     const e = EVAL[i] ?? ["", "", "", ""];
-    md += `| ${i + 1}${c.turns.length > 1 ? String.fromCharCode(97 + j) : ""} | ${KIND[c.kind]} | ${t.q.replace(/\|/g, "\\|")} | ${t.status} | ${(t.ms / 1000).toFixed(1)} s | ${e[0]} | ${e[1]} | ${e[2]} |\n`;
+    md += `| ${i + 1}${c.turns.length > 1 ? String.fromCharCode(97 + j) : ""} | ${KIND[c.kind]} | ${t.q.replace(/\|/g, "\\|")} | ${t.status} | ${t.model ?? "—"} | ${(t.ms / 1000).toFixed(1)} s | ${e[0]} | ${e[1]} | ${e[2]} |\n`;
   });
 });
 
