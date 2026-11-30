@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/session";
 import { HeroCanvas } from "@/components/landing/HeroCanvas";
+import { Logo } from "@/components/ui/Logo";
 
 const WEEK = [
   { d: "Lun", b: "Avena con banano y canela", l: "Arroz con pollo y espinaca", c: "Crema de ahuyama" },
@@ -21,10 +22,7 @@ export default async function Landing() {
       <section className="on-dark relative isolate flex min-h-svh flex-col overflow-hidden bg-[#203b27] text-cream">
         <HeroCanvas />
         <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-          <span className="flex items-center gap-2 font-display text-2xl font-semibold">
-            <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-tomato text-base">S</span>
-            Sazón
-          </span>
+          <Logo className="text-cream" />
           <nav className="flex items-center gap-2 text-sm font-semibold">
             {loggedIn ? (
               <Link href="/chat" className="rounded-full bg-cream px-5 py-2.5 text-ink hover:bg-white">Abrir Sazón</Link>
