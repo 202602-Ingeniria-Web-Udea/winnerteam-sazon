@@ -9,8 +9,12 @@ function getClient() {
   return client;
 }
 
-function toMessages(opts: ChatOptions) {
-  return [{ role: "system" as const, content: opts.system }, ...opts.messages];
+export function toMessages(opts: ChatOptions) {
+  return [
+    { role: "system" as const, content: opts.system },
+    ...opts.messages,
+    ...(opts.reminder ? [{ role: "system" as const, content: opts.reminder }] : []),
+  ];
 }
 
 export const groqProvider: AIProvider = {

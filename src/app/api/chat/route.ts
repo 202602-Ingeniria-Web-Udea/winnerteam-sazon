@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/session";
 import { handleError, jsonError } from "@/lib/http";
 import { getProvider } from "@/lib/ai/provider";
-import { buildContext, buildSystemPrompt, CONTEXT_LIMIT } from "@/lib/ai/prompts";
+import { buildContext, buildSystemPrompt, CONTEXT_LIMIT, SCOPE_REMINDER } from "@/lib/ai/prompts";
 import { mapProviderError } from "@/lib/ai/errors";
 import { withModelFallback } from "@/lib/ai/fallback";
 import { loadAssistantConfig } from "@/lib/server/assistant";
@@ -71,7 +71,7 @@ export async function POST(req: Request) {
     // Si el modelo configurado no tiene cuota (429), se usa otro modelo de respaldo.
     const { iterator, first, model } = await withModelFallback(config.model, async (model) => {
       const it = provider
-        .streamChat({ system, messages, model, temperature: config.temperature, maxTokens: config.max_tokens })
+        .streamChat({ system, messages, model, temperature: config.temperature, maxTokens: config.max_tokens, reminder: SCOPE_REMINDER })
         [Symbol.asyncIterator]();
       return { iterator: it, first: await it.next(), model };
     });

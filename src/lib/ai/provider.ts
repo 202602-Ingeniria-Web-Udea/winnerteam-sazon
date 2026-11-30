@@ -9,6 +9,8 @@ export interface ChatOptions {
   model: string;
   temperature: number;
   maxTokens: number;
+  /** Instrucción breve que se envía después del último mensaje (refuerza el alcance en el chat). */
+  reminder?: string;
   /** JSON Schema para salida estructurada estricta (solo completeJSON). */
   jsonSchema?: { name: string; schema: Record<string, unknown> };
 }
