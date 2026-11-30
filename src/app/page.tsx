@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/session";
 import { HeroCanvas } from "@/components/landing/HeroCanvas";
 import { Logo } from "@/components/ui/Logo";
+import { StoryVideo } from "@/components/landing/StoryVideo";
 
 const WEEK = [
   { d: "Lun", b: "Avena con banano y canela", l: "Arroz con pollo y espinaca", c: "Crema de ahuyama" },
@@ -61,6 +62,21 @@ export default async function Landing() {
                 {loggedIn ? "Preguntarle a Sazón" : "Ya tengo cuenta"}
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* EL CORTO */}
+      <section className="bg-paper">
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-4xl leading-tight font-semibold sm:text-6xl">Una nevera casi vacía no es excusa.</h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted">
+              Dos huevos, un poco de espinaca y media arepa. Así piensa Sazón: con lo que tienes y en el tiempo que tienes.
+            </p>
+          </div>
+          <div className="mt-14">
+            <StoryVideo />
           </div>
         </div>
       </section>
