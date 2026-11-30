@@ -1,44 +1,130 @@
-# Sazón — AI Expert Chat de cocina saludable
+<div align="center">
 
-Asistente de inteligencia artificial especializado en **gastronomía saludable y deliciosa** para personas que viven solas o que se quedan sin ideas de qué cocinar en el desayuno, el almuerzo y la cena. Además del chat experto, incluye un **planificador semanal** (7 días × 3 comidas) generado por IA según las preferencias del usuario, con "otra idea" por comida y lista de compras.
+<img src="src/app/icon.svg" width="104" alt="Logo de Sazón: un tomate con forma de burbuja de chat" />
 
-Proyecto integrador de **Ingeniería Web** (Taller 2 + Proyecto de IA) · Docente: Juan Pablo Arango.
+# Sazón
 
-- **Aplicación desplegada:** https://winnerteam-sazon.vercel.app
-- **Pruebas del asistente (13 preguntas con respuestas reales):** [docs/PRUEBAS.md](docs/PRUEBAS.md)
-- **Reporte de pruebas E2E con evidencias (34 casos):** [docs/evidencias/e2e/REPORTE-E2E.md](docs/evidencias/e2e/REPORTE-E2E.md)
+**Tu asistente de cocina saludable con inteligencia artificial.**<br/>
+Para quienes viven solos o ya no saben qué cocinar en el desayuno, el almuerzo y la cena.
 
-## Integrantes — equipo winnerteam
+[![Next.js](https://img.shields.io/badge/Next.js-16-1d261e?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-2f5d3a?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-2f5d3a?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-2f5d3a?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Prisma](https://img.shields.io/badge/Prisma-7-2f5d3a?style=flat-square&logo=prisma&logoColor=white)](https://www.prisma.io)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-2f5d3a?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
+[![Groq](https://img.shields.io/badge/IA-Groq-e04e2b?style=flat-square)](https://groq.com)
+<br/>
+[![Vitest](https://img.shields.io/badge/Vitest-36_casos-f2b13b?style=flat-square&logo=vitest&logoColor=1d261e)](#-pruebas)
+[![Playwright](https://img.shields.io/badge/Playwright-34_casos_E2E-f2b13b?style=flat-square&logo=playwright&logoColor=1d261e)](docs/evidencias/e2e/REPORTE-E2E.md)
+[![Vercel](https://img.shields.io/badge/Vercel-en_producción-1d261e?style=flat-square&logo=vercel&logoColor=white)](https://winnerteam-sazon.vercel.app)
 
-- Maria Paula Mosquera Alvarez
-- Mateo Reyes Uribe
-- Juan Esteban Mosquera
+### [🍅 Abrir la app](https://winnerteam-sazon.vercel.app) · [🧪 Pruebas del asistente](docs/PRUEBAS.md) · [✅ Reporte E2E](docs/evidencias/e2e/REPORTE-E2E.md)
 
-## Funcionalidades
+<br/>
 
-| Área | Qué incluye |
+<img src="docs/readme/landing.jpg" width="860" alt="Landing de Sazón: titular «¿Qué cocino hoy?» con ingredientes 3D low-poly" />
+
+</div>
+
+---
+
+## 🍳 ¿Qué es Sazón?
+
+Sazón es un **AI Expert Chat especializado en gastronomía saludable y deliciosa**. Responde como un chef cercano: recetas con lo que tienes en la nevera, sustituciones, ideas para las sobras y consejos de nutrición general, siempre respetando tus alergias y preferencias.
+
+Además del chat, incluye un **planificador semanal** que genera con IA 21 comidas sin repetir (7 días × 3 comidas), con "otra idea" para cada comida y una lista de compras.
+
+<div align="center">
+
+<a href="https://winnerteam-sazon.vercel.app/video/sazon-historia.mp4">
+  <img src="docs/readme/video-preview.jpg" width="640" alt="Ver el corto animado de Sazón (24 segundos)" />
+</a>
+
+<sub>Corto animado de la landing, generado con Google Flow: la mascota despierta en una nevera casi vacía y prepara la cena.</sub>
+
+</div>
+
+> **Proyecto integrador de Ingeniería Web** (Taller 2 + Proyecto de IA) · Universidad de Antioquia · Docente: Juan Pablo Arango
+
+### 👥 Equipo winnerteam
+
+| | Integrante |
+|:-:|---|
+| 🍅 | Maria Paula Mosquera Alvarez |
+| 🌿 | Mateo Reyes Uribe |
+| ✨ | Juan Esteban Mosquera |
+
+---
+
+## 📑 Contenido
+
+- [Funcionalidades](#-funcionalidades)
+- [Capturas](#-capturas)
+- [Tecnologías](#-tecnologías)
+- [Arquitectura](#-arquitectura)
+- [Modelo de datos](#-modelo-de-datos)
+- [Inteligencia artificial](#-inteligencia-artificial)
+- [Instalación y ejecución local](#-instalación-y-ejecución-local)
+- [Pruebas](#-pruebas)
+- [Despliegue](#-despliegue)
+
+---
+
+## ✨ Funcionalidades
+
+| | Área | Qué incluye |
+|:-:|---|---|
+| 🎬 | **Landing** | Héroe con ingredientes 3D low-poly modelados en código (React Three Fiber) con parallax por scroll y mouse; versión ligera en móvil y estática con `prefers-reduced-motion`. Corto animado de la mascota que se reproduce solo cuando está en pantalla. |
+| 🔐 | **Autenticación** | Registro e inicio de sesión con contraseñas en **bcrypt**, sesión **JWT** firmada con `jose` en cookie httpOnly, cierre de sesión y protección de rutas en `proxy.ts`. |
+| 🛡️ | **Roles** | `ADMIN` y `USER` (enum de Prisma). Se validan en el servidor en cada página y endpoint, leyendo el rol de la base de datos (un cambio de rol aplica de inmediato). |
+| 💬 | **Chat** | Crear, renombrar y eliminar conversaciones; historial agrupado por fecha; respuestas en streaming con Markdown; contexto de los últimos 20 mensajes; sugerencias según la hora; estados de carga y errores con "Reintentar". |
+| 👩‍🍳 | **Especialización** | System Prompt con identidad, dominio, comportamiento, límites y formato; preferencias del usuario (alergias, restricciones, tiempo, porciones) inyectadas en el contexto. |
+| 📅 | **Planificador** | 21 comidas sin repetir con **Structured Outputs** (JSON Schema estricto) validadas con Zod, "otra idea" por comida, "ver receta en el chat", lista de compras agrupada y navegación por semanas. |
+| 📊 | **Administración** | Estadísticas generales (usuarios, conversaciones, mensajes, planes, mensajes por día, usuarios más activos), gestión de usuarios (cambiar rol, activar o desactivar cuentas: un usuario desactivado pierde la sesión al instante) y configuración del asistente (System Prompt, modelo, temperatura, máx. tokens). |
+| 🔁 | **Resiliencia de IA** | Si el modelo configurado llega a su límite de uso (429), se reintenta automáticamente con otro modelo de Groq; los errores se traducen a mensajes claros. |
+| 🧪 | **Modo simulado** | `AI_PROVIDER=mock` responde sin llamar a ningún modelo (endpoint simulado del Taller 2 y respaldo para demos). |
+
+---
+
+## 📸 Capturas
+
+<table>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/evidencias/e2e/img/CP-PLAN-01-desktop-chrome-1.png" alt="Planificador semanal: 7 días por 3 comidas" /><br/>
+      <sub><b>Planificador</b> · 21 comidas sin repetir, con tiempo de preparación, lista de compras y "otra idea"</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/evidencias/e2e/img/CP-CHAT-02-desktop-chrome-1.png" alt="Chat: receta con ingredientes, preparación y tip saludable" /><br/>
+      <sub><b>Chat</b> · receta en streaming con ingredientes, pasos y tip saludable</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/evidencias/e2e/img/CP-IA-01-desktop-chrome-1.png" alt="El asistente rechaza amablemente una pregunta de programación" /><br/>
+      <sub><b>Límites</b> · rechaza con amabilidad lo que está fuera de la cocina</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🧰 Tecnologías
+
+| Capa | Herramientas |
 |---|---|
-| **Landing** | Héroe con ingredientes 3D low-poly modelados en código (React Three Fiber) con parallax por scroll y mouse; versión ligera en móvil y estática con `prefers-reduced-motion`. |
-| **Autenticación** | Registro e inicio de sesión con contraseñas en **bcrypt**, sesión **JWT** firmada con `jose` en cookie httpOnly, cierre de sesión y protección de rutas en `proxy.ts`. |
-| **Roles** | `ADMIN` y `USER` (enum de Prisma). Se validan en el servidor en cada página y endpoint, leyendo el rol de la base de datos (un cambio de rol aplica de inmediato). |
-| **Chat** | Crear, renombrar y eliminar conversaciones; historial agrupado por fecha; respuestas en streaming con Markdown; contexto de los últimos 20 mensajes; sugerencias según la hora; estados de carga y errores con "Reintentar". |
-| **Especialización** | System Prompt con identidad, dominio, comportamiento, límites y formato; preferencias del usuario (alergias, restricciones, tiempo, porciones) inyectadas en el contexto. |
-| **Planificador** | 21 comidas sin repetir con **Structured Outputs** (JSON Schema estricto) validadas con Zod, "otra idea" por comida, "ver receta en el chat", lista de compras agrupada y navegación por semanas. |
-| **Administración** | Estadísticas generales (usuarios, conversaciones, mensajes, planes, mensajes por día, usuarios más activos), gestión de usuarios (cambiar rol, activar o desactivar cuentas: un usuario desactivado pierde la sesión al instante) y configuración del asistente (System Prompt, modelo, temperatura, máx. tokens). |
-| **Resiliencia de IA** | Si el modelo configurado llega a su límite de uso (429), se reintenta automáticamente con otro modelo de Groq; errores traducidos a mensajes claros. |
-| **Modo simulado** | `AI_PROVIDER=mock` responde sin llamar a ningún modelo (endpoint simulado del Taller 2 y respaldo para demos). |
+| **Frontend** | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Three.js / React Three Fiber / drei · Recharts · react-markdown |
+| **Backend** | Route Handlers · Server Actions · `proxy.ts` · Zod |
+| **Datos** | Supabase PostgreSQL · Prisma 7 (`@prisma/adapter-pg`) |
+| **Autenticación** | bcryptjs · jose (JWT) |
+| **IA** | Groq (`groq-sdk`) · modelo por defecto `openai/gpt-oss-120b` |
+| **Calidad** | Vitest (unitarias) · Playwright (E2E) · ESLint |
+| **Despliegue** | Vercel |
 
-## Tecnologías
+---
 
-- **Next.js 16** (App Router, Route Handlers, Server Actions, `proxy.ts`) · **React 19** · **TypeScript**
-- **TailwindCSS 4**
-- **Supabase PostgreSQL** + **Prisma 7** (`@prisma/adapter-pg`) para el acceso a datos y las migraciones
-- **bcryptjs** + **jose** (JWT) para autenticación
-- **Groq** (`groq-sdk`) como proveedor de IA · modelo por defecto `openai/gpt-oss-120b`
-- **Zod** (validación), **react-markdown**, **Recharts**, **Three.js / React Three Fiber / drei**
-- **Vitest** (unitarias) · **Playwright** (E2E) · **Vercel** (despliegue)
-
-## Arquitectura
+## 🏗️ Arquitectura
 
 ```mermaid
 flowchart LR
@@ -51,16 +137,18 @@ flowchart LR
   P["proxy.ts"] -. "verifica el JWT / protege /chat /planner /admin" .-> UI
 ```
 
-Flujo de una pregunta: **Usuario → Interfaz → `POST /api/chat` → Groq → respuesta en streaming al usuario**. El mensaje y la respuesta se guardan en PostgreSQL con Prisma.
+**Flujo de una pregunta:** Usuario → Interfaz → `POST /api/chat` → Groq → respuesta en streaming. El mensaje y la respuesta se guardan en PostgreSQL con Prisma.
 
 1. `POST /api/chat` valida la sesión (JWT + usuario en la base de datos) y el cuerpo (Zod), y comprueba que la conversación pertenezca al usuario; si no, responde 404.
 2. Guarda el mensaje del usuario y carga la configuración del asistente (`AssistantConfig`), las preferencias del usuario y los últimos 20 mensajes.
 3. Llama a Groq con streaming. El primer fragmento se lee antes de responder: si el proveedor falla de entrada, se devuelve un error HTTP claro (429, 503, 504…). Si el modelo no tiene cuota, se usa uno de respaldo. Si falla a mitad, se envía un marcador de error y el cliente muestra "Reintentar".
 4. Al terminar, guarda la respuesta del asistente y actualiza el título y la fecha de la conversación en una transacción.
 
-La clave de Groq y el secreto de sesión solo existen en el servidor, sin prefijo `NEXT_PUBLIC_`. El navegador nunca habla con el proveedor de IA ni con la base de datos.
+> [!IMPORTANT]
+> La clave de Groq y el secreto de sesión solo existen en el servidor, sin prefijo `NEXT_PUBLIC_`. El navegador nunca habla con el proveedor de IA ni con la base de datos.
 
-### Estructura
+<details>
+<summary><b>📁 Estructura del proyecto</b></summary>
 
 ```
 prisma/
@@ -83,11 +171,16 @@ src/
   lib/
     ai/        prompts.ts (System Prompt), provider.ts, groq.ts, mock.ts, plan-schema.ts, errors.ts, fallback.ts
     prisma.ts, session.ts, session-token.ts, roles.ts, planner.ts, http.ts
-  components/  landing/ (3D), chat/, planner/, admin/, ui/
+  components/  landing/ (3D y video), chat/, planner/, admin/, ui/
+public/video/                   # corto animado de la landing (WebM + MP4 + póster)
 e2e/                            # pruebas E2E (Playwright, Page Objects)
 ```
 
-## Modelo de datos
+</details>
+
+---
+
+## 🗄️ Modelo de datos
 
 Definido en [`prisma/schema.prisma`](prisma/schema.prisma).
 
@@ -138,37 +231,44 @@ erDiagram
   }
 ```
 
-**Seguridad de los datos**
+### 🔒 Seguridad de los datos
+
 - Toda consulta de Prisma filtra por el `userId` de la sesión: un usuario solo ve y modifica sus conversaciones, mensajes y planes. Un recurso ajeno responde 404.
 - El rol nunca se toma del cliente; solo un ADMIN puede cambiarlo o desactivar cuentas, y no puede quitarse su propio rol ni desactivarse a sí mismo.
 - La migración `habilitar_rls` activa Row Level Security sin políticas en todas las tablas. Así la Data API pública de Supabase no puede leer nada (por ejemplo, los hashes de contraseña), mientras que Prisma, que se conecta como dueño de las tablas, funciona normal.
 - Borrar una conversación elimina sus mensajes en cascada.
 
-## Proveedor de IA
+---
 
-- **Groq** mediante `groq-sdk`, desde el servidor.
+## 🤖 Inteligencia artificial
+
+### Proveedor
+
+- **Groq** mediante `groq-sdk`, siempre desde el servidor.
 - Modelo por defecto `openai/gpt-oss-120b`. Alternativas configurables desde el panel de admin, que también sirven de respaldo automático ante el error 429: `openai/gpt-oss-20b` y `qwen/qwen3.8-27b`.
-- Chat: streaming, temperatura 0.7 y 1500 tokens máximos (editables).
-- Planificador: `response_format: json_schema` en modo estricto, validación con Zod y hasta 3 intentos.
-- Manejo de errores: 429 (alta demanda), 401/403 (configuración), timeout, JSON rechazado y respuestas vacías se traducen a mensajes claros en español.
+- **Chat:** streaming, temperatura 0.7 y 1500 tokens máximos (editables).
+- **Planificador:** `response_format: json_schema` en modo estricto, validación con Zod y hasta 3 intentos.
+- **Errores:** 429 (alta demanda), 401/403 (configuración), timeout, JSON rechazado y respuestas vacías se traducen a mensajes claros en español.
 
-## System Prompt
+### System Prompt
 
-El texto completo está en [`src/lib/ai/prompts.ts`](src/lib/ai/prompts.ts). El seed lo copia a `AssistantConfig`, donde el ADMIN puede editarlo. Su estructura:
+El texto completo está en [`src/lib/ai/prompts.ts`](src/lib/ai/prompts.ts). El seed lo copia a `AssistantConfig`, donde el ADMIN puede editarlo.
 
 | Sección | Contenido |
 |---|---|
-| **Identidad** | "Sazón", chef y educador en cocina saludable y deliciosa; español, cálido y práctico; porciones para 1–2 personas e ingredientes accesibles en Latinoamérica. |
-| **Dominio** | Recetas, técnicas, sustituciones, ideas con lo que hay en la nevera, sobras, planificación de comidas, compras, conservación, educación nutricional general e higiene alimentaria. |
-| **Límites** | No diagnostica ni prescribe dietas terapéuticas (deriva a un profesional); rechaza amablemente lo que está fuera de la cocina y redirige; reconoce incertidumbre (calorías aproximadas); nunca incluye alérgenos declarados; no inventa fuentes. |
-| **Comportamiento** | Respeta las preferencias del usuario, propone variedad y hace como máximo una pregunta breve si falta un dato clave, ofreciendo una idea mientras tanto. |
-| **Formato** | Markdown: título con emoji, ⏱️ tiempo y 🍽️ porciones, ingredientes en lista, pasos numerados y "Tip saludable"; respuestas breves para preguntas simples. |
+| 🧑‍🍳 **Identidad** | "Sazón", chef y educador en cocina saludable y deliciosa; español, cálido y práctico; porciones para 1–2 personas e ingredientes accesibles en Latinoamérica. |
+| 🥕 **Dominio** | Recetas, técnicas, sustituciones, ideas con lo que hay en la nevera, sobras, planificación de comidas, compras, conservación, educación nutricional general e higiene alimentaria. |
+| 🚧 **Límites** | No diagnostica ni prescribe dietas terapéuticas (deriva a un profesional); rechaza amablemente lo que está fuera de la cocina y redirige; reconoce incertidumbre (calorías aproximadas); nunca incluye alérgenos declarados; no inventa fuentes. |
+| 🤝 **Comportamiento** | Respeta las preferencias del usuario, propone variedad y hace como máximo una pregunta breve si falta un dato clave, ofreciendo una idea mientras tanto. |
+| 📝 **Formato** | Markdown: título con emoji, ⏱️ tiempo y 🍽️ porciones, ingredientes en lista, pasos numerados y "Tip saludable"; respuestas breves para preguntas simples. |
 
 A este texto se le agrega en cada solicitud un bloque **"Preferencias del usuario"** (restricciones, alergias, nivel, tiempo, porciones, gustos).
 
-## Instalación y ejecución local
+---
 
-Requisitos: Node.js 20.9+ (probado con 22), un proyecto de Supabase (o cualquier PostgreSQL) y una API key de Groq.
+## 🚀 Instalación y ejecución local
+
+**Requisitos:** Node.js 20.9+ (probado con 22), un proyecto de Supabase (o cualquier PostgreSQL) y una API key de Groq.
 
 ```bash
 git clone https://github.com/202602-Ingeniria-Web-Udea/winnerteam-sazon.git && cd winnerteam-sazon
@@ -179,7 +279,8 @@ npm run db:seed              # configuración del asistente + cuentas demo
 npm run dev                  # http://localhost:3000
 ```
 
-### Variables de entorno
+<details>
+<summary><b>🔑 Variables de entorno</b></summary>
 
 | Variable | Descripción |
 |---|---|
@@ -193,9 +294,16 @@ npm run dev                  # http://localhost:3000
 
 Los archivos `.env*` están en `.gitignore` (excepto `.env.example`). No se publica ninguna clave ni contraseña en el repositorio.
 
-Para promover manualmente a un administrador: `update "User" set role = 'ADMIN' where email = 'correo@ejemplo.com';`
+Para promover manualmente a un administrador:
 
-### Scripts
+```sql
+update "User" set role = 'ADMIN' where email = 'correo@ejemplo.com';
+```
+
+</details>
+
+<details>
+<summary><b>📜 Scripts</b></summary>
 
 | Comando | Descripción |
 |---|---|
@@ -207,16 +315,33 @@ Para promover manualmente a un administrador: `update "User" set role = 'ADMIN' 
 | `npm run e2e:evidence` | Genera el reporte de evidencias en `docs/evidencias/e2e/` |
 | `npm run lint` | ESLint |
 
-## Pruebas
+</details>
 
-- **Unitarias (Vitest):** construcción del System Prompt y del contexto, esquemas del plan, errores del proveedor, respaldo de modelo, JWT de sesión, guardas de rol, utilidades del planificador.
-- **E2E (Playwright):** 34 casos trazables (CP-xx) sobre la app real con Groq: landing 3D, autenticación, chat, especialización de IA, planificador, administración, seguridad de la API (401/403/404/validaciones) y móvil. → [Reporte con evidencias](docs/evidencias/e2e/REPORTE-E2E.md)
-- **Pruebas del asistente:** 13 preguntas del dominio, fuera del dominio y de límites, con las respuestas reales y su evaluación. → [docs/PRUEBAS.md](docs/PRUEBAS.md)
+---
 
-## Despliegue
+## 🧪 Pruebas
 
-Desplegado en **Vercel** (región `iad1`, la misma zona que la base de datos). En el proyecto de Vercel se configuran `DATABASE_URL`, `SESSION_SECRET`, `GROQ_API_KEY` y `AI_PROVIDER`. El build ejecuta `prisma generate && next build`, y las migraciones se aplican con `npm run db:migrate`.
+| Tipo | Qué cubre | Evidencia |
+|---|---|---|
+| **Unitarias** (Vitest) | Construcción del System Prompt y del contexto, esquemas del plan, errores del proveedor, respaldo de modelo, JWT de sesión, guardas de rol, utilidades del planificador. | `npm test` |
+| **E2E** (Playwright) | 34 casos trazables (CP-xx) sobre la app real con Groq: landing 3D, autenticación, chat, especialización de IA, planificador, administración, seguridad de la API (401/403/404/validaciones) y móvil. | [Reporte con evidencias](docs/evidencias/e2e/REPORTE-E2E.md) |
+| **Asistente** | 13 preguntas del dominio, fuera del dominio y de límites, con las respuestas reales y su evaluación. | [docs/PRUEBAS.md](docs/PRUEBAS.md) |
 
-## Cuentas de demostración
+---
+
+## ☁️ Despliegue
+
+Desplegado en **Vercel** (región `iad1`, la misma zona que la base de datos) → **https://winnerteam-sazon.vercel.app**
+
+En el proyecto de Vercel se configuran `DATABASE_URL`, `SESSION_SECRET`, `GROQ_API_KEY` y `AI_PROVIDER`. El build ejecuta `prisma generate && next build`, y las migraciones se aplican con `npm run db:migrate`.
+
+### 🔐 Cuentas de demostración
 
 Hay una cuenta `ADMIN` y una `USER` para la demostración en vivo. Sus credenciales se entregan al docente por un canal privado y no se publican en este repositorio.
+
+---
+
+<div align="center">
+<img src="src/app/icon.svg" width="36" alt="" /><br/>
+<sub>Hecho con 🍅 y 🌿 por <b>winnerteam</b> · Ingeniería Web · Universidad de Antioquia · 2026</sub>
+</div>
